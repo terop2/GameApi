@@ -32766,3 +32766,124 @@ GameApi::DP GameApi::PolygonApi::dyn_or_elem(DP d1, DP d2)
   DynamicFaceCollection *coll2 = find_dynamic_facecoll(e,d2);
   return add_dynamic_facecoll(e,new DynOrElem(coll1,coll2));
 }
+
+class DynOrArray : public DynamicFaceCollection
+{
+public:
+  DynOrArray(std::vector<DynamicFaceCollection*> faces) : faces(faces) { }
+  void HeavyPrepare()
+  {
+    int s = faces.size();
+    for(int i=0;i<s;i++)
+      {
+	DynamicFaceCollection *coll = faces[i];
+	int num = coll->NumObjects();
+	for(int j=0;j<num;j++)
+	  {
+	    obj_num.push_back(i);
+	    obj_elem.push_back(j);
+	  }
+      }
+  }
+
+  virtual void Prepare() {
+    int s = faces.size();
+    for(int i=0;i<s;i++)
+      {
+	DynamicFaceCollection *coll = faces[i];
+	coll->Prepare();
+      }
+  }
+  virtual void Collect(CollectVisitor &vis)
+  {
+    int s = faces.size();
+    for(int i=0;i<s;i++)
+      {
+	DynamicFaceCollection *coll = faces[i];
+	coll->Collect(vis);
+      }
+    vis.register_obj(this);
+  }
+  
+  virtual int NumObjects() const
+  {
+    int s = faces.size();
+    int count = 0;
+    for(int i=0;i<s;i++)
+      {
+	DynamicFaceCollection *coll = faces[i];
+	count+=coll->NumObjects();
+      }
+    return count;
+  }
+  virtual int NumFaces(int obj) const
+  {
+    return faces[obj_num[obj]]->NumFaces(obj_elem[obj]);
+  }
+  virtual const Point *Vertices(int obj) const
+  {
+    return faces[obj_num[obj]]->Vertices(obj_elem[obj]);
+  }
+  virtual const Vector *Normals(int obj) const
+  {
+    return faces[obj_num[obj]]->Normals(obj_elem[obj]);
+
+  }
+  virtual const unsigned int *Color(int obj) const
+  {
+    return faces[obj_num[obj]]->Color(obj_elem[obj]);
+  }
+  virtual const Point *TexCoord(int obj) const
+  {
+    return faces[obj_num[obj]]->TexCoord(obj_elem[obj]);
+  }
+  virtual const VEC4 *Joints(int obj) const
+  {
+    return faces[obj_num[obj]]->Joints(obj_elem[obj]);
+  }
+  virtual const VEC4 *Weights(int obj) const
+  {
+    return faces[obj_num[obj]]->Weights(obj_elem[obj]);
+  }
+
+  virtual Matrix Transform(int obj) const
+  {
+    return faces[obj_num[obj]]->Transform(obj_elem[obj]);
+  }
+  virtual int InstanceCount(int obj) const
+  {
+    return faces[obj_num[obj]]->InstanceCount(obj_elem[obj]);
+  }
+  virtual int MaxInstanceCount(int obj) const
+  {
+    return faces[obj_num[obj]]->MaxInstanceCount(obj_elem[obj]);
+  }
+  virtual const Point *InstancePoint(int obj) const
+  {
+    return faces[obj_num[obj]]->InstancePoint(obj_elem[obj]);
+  }
+  virtual const Matrix *InstanceMatrix(int obj) const
+  {
+    return faces[obj_num[obj]]->InstanceMatrix(obj_elem[obj]);
+  }
+
+  virtual const Material *GetSingleMaterial(int obj) const
+  {
+    return faces[obj_num[obj]]->GetSingleMaterial(obj_elem[obj]);
+  }
+
+private:
+  std::vector<DynamicFaceCollection*> faces;
+  std::vector<int> obj_num;
+  std::vector<int> obj_elem;
+};
+GameApi::DP GameApi::PolygonApi::dyn_or_array(std::vector<GameApi::DP> vec)
+{
+  int s = vec.size();
+  std::vector<DynamicFaceCollection*> vec2;
+  for(int i=0;i<s;i++)
+    {
+      vec2.push_back(find_dynamic_facecoll(e,vec[i]));
+    }
+  return add_dynamic_facecoll(e,new DynOrArray(vec2));
+}
