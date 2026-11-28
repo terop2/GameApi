@@ -32547,8 +32547,46 @@ GameApi::ARR GameApi::PolygonApi::matrix_dyn(GameApi::DP dp, int obj)
   return add_array(e,type);
 }
 
-GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameApi::MT mt)
-{ // TODO, MT is somehow wrong here, should be per-object.
+class RenderDynWithPrepare : public MainLoopItem
+{
+public:
+  RenderDynWithPrepare(GameApi::Env &e, GameApi::EveryApi &ev, GameApi::DP dp, GameApi::MT mt) : e(e), ev(ev), dp(dp), mt(mt) { }
+  virtual void Collect(CollectVisitor &vis) {
+    DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
+    coll->Collect(vis);
+    vis.register_obj(this);
+  }
+  virtual void Prepare()
+  {
+    DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
+    coll->Prepare();
+    HeavyPrepare();
+  }
+  virtual void execute(MainLoopEnv &e2)
+  {
+    if (ml.id != -1) {
+      MainLoopItem *item = find_main_loop(e,ml);
+      item->execute(e2);
+    }
+  }
+  virtual void handle_event(MainLoopEvent &e2) {
+    if (ml.id != -1) {
+      MainLoopItem *item = find_main_loop(e,ml);
+      item->handle_event(e2);
+    }
+  }
+  virtual std::vector<int> shader_id() {
+
+    if (ml.id != -1) {
+      MainLoopItem *item = find_main_loop(e,ml);
+      return item->shader_id();
+    }
+    return std::vector<int>();
+  }
+
+  
+  void HeavyPrepare()
+  {
   DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);  
   int s = coll->NumObjects();
   std::vector<GameApi::ML> mls;
@@ -32559,7 +32597,7 @@ GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameAp
 
       if (!pts && !ms)
 	{
-	  GameApi::ARR simple = simple_dyn(dp,obj);
+	  GameApi::ARR simple = ev.polygon_api.simple_dyn(dp,obj);
 	  ArrayType *t = find_array(e,simple);
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::MS ms; ms.id = t->vec[1];
@@ -32568,7 +32606,7 @@ GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameAp
 	}
       else if (pts && !ms)
 	{
-	  GameApi::ARR points = points_dyn(dp,obj);
+	  GameApi::ARR points = ev.polygon_api.points_dyn(dp,obj);
 	  ArrayType *t = find_array(e,points);
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::PTS pts; pts.id = t->vec[1];
@@ -32577,7 +32615,7 @@ GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameAp
 	}
       else if(!pts && ms)
 	{
-	  GameApi::ARR matrix = matrix_dyn(dp,obj);
+	  GameApi::ARR matrix = ev.polygon_api.matrix_dyn(dp,obj);
 	  ArrayType *t = find_array(e,matrix);
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::MS ms; ms.id = t->vec[1];
@@ -32585,5 +32623,17 @@ GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameAp
 	  mls.push_back(ml);
 	}
     }
-  return ev.mainloop_api.array_ml(ev,mls);
+  ml = ev.mainloop_api.array_ml(ev,mls);
+  }
+private:
+  GameApi::Env &e;
+  GameApi::EveryApi &ev;
+  GameApi::ML ml = { -1 };
+  GameApi::DP dp;
+  GameApi::MT mt;
+  };
+
+GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameApi::MT mt)
+{ // TODO, MT is somehow wrong here, should be per-object.
+  return add_main_loop(e,new RenderDynWithPrepare(e,ev,dp,mt));
 }
