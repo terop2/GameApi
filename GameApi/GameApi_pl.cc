@@ -32245,7 +32245,6 @@ public:
 	if (is_points_instancing)
 	  {
 	    int s = pts->NumPoints();
-	    std::cout << "NumPoints1:" << s << std::endl;
 	    obj->instance_point.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Point p = pts->Pos(i);
@@ -32255,7 +32254,6 @@ public:
 	if (is_matrix_instancing)
 	  {
 	    int s = ms2->Size();
-	    std::cout << "NumMatrix1:" << s << std::endl;
 	    obj->instance_matrix.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Matrix p = ms2->Index(i);
@@ -32675,4 +32673,96 @@ private:
 GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp)
 { // TODO, MT is somehow wrong here, should be per-object.
   return add_main_loop(e,new RenderDynWithPrepare(e,ev,dp));
+}
+
+class DynOrElem : public DynamicFaceCollection
+{
+public:
+  DynOrElem(DynamicFaceCollection *coll1, DynamicFaceCollection *coll2) : coll1(coll1), coll2(coll2) { }
+  virtual void Prepare() { coll1->Prepare(); coll2->Prepare(); }
+  virtual void Collect(CollectVisitor &vis)
+  {
+    coll1->Collect(vis);
+    coll2->Collect(vis);
+  }
+  virtual void HeavyPrepare() { }
+  
+  virtual int NumObjects() const { return coll1->NumObjects() + coll2->NumObjects(); }
+  virtual int NumFaces(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->NumFaces(obj);
+    return coll2->NumFaces(obj-coll1->NumObjects());
+  }
+  virtual const Point *Vertices(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Vertices(obj);
+    return coll2->Vertices(obj-coll1->NumObjects());
+  }
+  virtual const Vector *Normals(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Normals(obj);
+    return coll2->Normals(obj-coll1->NumObjects());
+  }
+  virtual const unsigned int *Color(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Color(obj);
+    return coll2->Color(obj-coll1->NumObjects());
+  }
+  virtual const Point *TexCoord(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->TexCoord(obj);
+    return coll2->TexCoord(obj-coll1->NumObjects());
+  }
+  virtual const VEC4 *Joints(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Joints(obj);
+    return coll2->Joints(obj-coll1->NumObjects());
+  }
+  virtual const VEC4 *Weights(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Weights(obj);
+    return coll2->Weights(obj-coll1->NumObjects());
+  }
+
+  virtual Matrix Transform(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->Transform(obj);
+    return coll2->Transform(obj-coll1->NumObjects());
+  }
+  virtual int InstanceCount(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->InstanceCount(obj);
+    return coll2->InstanceCount(obj-coll1->NumObjects());
+  }
+  virtual int MaxInstanceCount(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->MaxInstanceCount(obj);
+    return coll2->MaxInstanceCount(obj-coll1->NumObjects());
+  }
+  virtual const Point *InstancePoint(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->InstancePoint(obj);
+    return coll2->InstancePoint(obj-coll1->NumObjects());
+  }
+  virtual const Matrix *InstanceMatrix(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->InstanceMatrix(obj);
+    return coll2->InstanceMatrix(obj-coll1->NumObjects());
+  }
+
+  virtual const Material *GetSingleMaterial(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->GetSingleMaterial(obj);
+    return coll2->GetSingleMaterial(obj-coll1->NumObjects());
+  }
+
+private:
+  DynamicFaceCollection *coll1;
+  DynamicFaceCollection *coll2;
+};
+GameApi::DP GameApi::PolygonApi::dyn_or_elem(DP d1, DP d2)
+{
+  DynamicFaceCollection *coll1 = find_dynamic_facecoll(e,d1);
+  DynamicFaceCollection *coll2 = find_dynamic_facecoll(e,d2);
+  return add_dynamic_facecoll(e,new DynOrElem(coll1,coll2));
 }

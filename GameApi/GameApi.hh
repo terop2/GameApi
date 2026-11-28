@@ -2947,6 +2947,7 @@ public:
   IMPORT ARR points_dyn(DP dp, int obj);
   IMPORT ARR matrix_dyn(DP dp, int obj);
   IMPORT ML render_dyn(EveryApi &ev, DP dp); // materials still broken
+  IMPORT DP dyn_or_elem(DP d1, DP d2);
   IMPORT ML landscape_height(P p, float height);
   IMPORT P sum(std::vector<P> vec);
   IMPORT P mult(P p, float val);

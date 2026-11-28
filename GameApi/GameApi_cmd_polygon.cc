@@ -437,6 +437,12 @@ std::vector<GameApiItem*> polygonapi_functions1()
 			 { "", "0" },
 			 "P,MS", "polygon_api", "matrix_dyn"));
   
+  vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::dyn_or_elem,
+			 "dyn_or_elem",
+			 { "dyn1", "dyn2" },
+			 { "DP", "DP" },
+			 { "", "" },
+			 "DP", "polygon_api", "dyn_or_elem"));
   
 #if (ALL==1)||(P_DUP==1)
   vec.push_back(ApiItemF(&GameApi::EveryApi::materials_api, &GameApi::MaterialsApi::p_dup,
