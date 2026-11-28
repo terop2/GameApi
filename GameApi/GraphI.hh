@@ -634,6 +634,7 @@ public:
   virtual void register_first_frame(CollectInterface *i)=0;
 };
 
+class Material;
 
 class DynamicFaceCollection : public CollectInterface
 {
@@ -656,6 +657,8 @@ public: // vertex arrays
   virtual int MaxInstanceCount(int obj) const=0;
   virtual const Point *InstancePoint(int obj) const=0;
   virtual const Matrix *InstanceMatrix(int obj) const=0;
+
+  virtual const Material *GetSingleMaterial(int obj) const=0;
 };
 
 

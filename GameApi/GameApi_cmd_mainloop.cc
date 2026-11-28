@@ -780,9 +780,9 @@ vec.push_back(ApiItemF(&GameApi::EveryApi::mainloop_api, &GameApi::MainLoopApi::
 #endif
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::render_dyn,
 			 "dyn_render",
-			 { "ev", "dp", "material" },
-			 { "EveryApi&", "DP", "MT" },
-			 { "ev", "", "" },
+			 { "ev", "dp" },
+			 { "EveryApi&", "DP" },
+			 { "ev", "" },
 			 "ML", "polygon_api", "render_dyn"));
 			 
 #if (ALL==1)||(RENDER_VERTEX_ARRAY_ML2==1)

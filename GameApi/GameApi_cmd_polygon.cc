@@ -394,21 +394,21 @@ std::vector<GameApiItem*> polygonapi_functions1()
 #endif
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::dyn_faces,
 			 "p_dyn",
-			 { "vec", "m" },
-			 { "[P]", "MS" },
-			 { "" ,"" },
+			 { "vec", "m", "mt" },
+			 { "[P]", "MS", "[MT]" },
+			 { "" ,"", "" },
 			 "DP", "polygon_api", "dyn_faces"));
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::dyn_faces_point,
 			 "p_dyn_point",
-			 { "vec", "pts" },
-			 { "[P]", "[PTS]" },
-			 { "" ,"" },
+			 { "vec", "pts", "mt" },
+			 { "[P]", "[PTS]", "[MT]" },
+			 { "" ,"","" },
 			 "DP", "polygon_api", "dyn_faces_point"));
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::dyn_faces_matrix,
 			 "p_dyn_matrix",
-			 { "vec", "ms" },
-			 { "[P]", "[MS]" },
-			 { "" ,"" },
+			 { "vec", "ms", "mt" },
+			 { "[P]", "[MS]","[MT]" },
+			 { "" ,"","" },
 			 "DP", "polygon_api", "dyn_faces_matrix"));
 
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::from_dyn,

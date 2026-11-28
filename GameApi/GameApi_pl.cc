@@ -32156,9 +32156,9 @@ GameApi::PTS GameApi::VoxelApi::snap_pts_to_grid(PTS pts,
 class FaceCollectionDynamic : public DynamicFaceCollection
 {
 public:
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts) : coll(coll), pts_arr(pts), is_simple(false),is_points_instancing(true),is_matrix_instancing(false) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms) : coll(coll),ms_arr(ms), is_simple(false),is_points_instancing(false),is_matrix_instancing(true) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts, std::vector<Material *> mat) : coll(coll), pts_arr(pts), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms, std::vector<Material *> mat) : coll(coll),ms_arr(ms), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat) { }
 
   
   void Prepare() {
@@ -32192,11 +32192,15 @@ public:
 	PointsApiPoints *pts = is_points_instancing?pts_arr[o]:0;
 	MatrixArray *ms2 = is_matrix_instancing?ms_arr[o]:0;
 
+	
+	
 	objects.push_back(Obj());
 	Obj *obj = &objects[objects.size()-1];
 
 	int s = c->NumFaces();
 
+	obj->mat = mat[o];
+	
 	obj->vertices.reserve(s*3);
 	obj->normals.reserve(s*3);
 	obj->colors.reserve(s*3);
@@ -32275,7 +32279,7 @@ public:
   virtual int MaxInstanceCount(int obj) const { return objects[obj].max_instancecount; }
   virtual const Point *InstancePoint(int obj) const { if (objects[obj].is_instances_points) return &objects[obj].instance_point[0]; return 0; }
   virtual const Matrix *InstanceMatrix(int obj) const { if (objects[obj].is_instances_matrix) return &objects[obj].instance_matrix[0]; return 0; }
-
+  virtual const Material *GetSingleMaterial(int obj) const { return objects[obj].mat; }
 private:
   struct Obj {
     std::vector<Point> vertices;
@@ -32292,6 +32296,8 @@ private:
     std::vector<Point> instance_point;
     bool is_instances_matrix;
     std::vector<Matrix> instance_matrix;
+
+    Material *mat;
   };
 private:
   std::vector<FaceCollection*> coll;
@@ -32303,8 +32309,9 @@ private:
   std::vector<MatrixArray*> ms_arr;
 
   std::vector<Obj> objects;
+  std::vector<Material *> mat;
 };
-GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m)
+GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32314,10 +32321,17 @@ GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m)
       coll.push_back(c);
     }
   MatrixArray *ms = find_matrix_array(e,m);
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms));
+  std::vector<Material*> mat2;
+  int s2 = mat.size();
+  for(int i=0;i<s2;i++)
+    {
+      Material *m = find_material(e,mat[i]);
+      mat2.push_back(m);
+    }
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms,mat2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts)
+GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts, std::vector<GameApi::MT> mat)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32333,10 +32347,17 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, st
       PointsApiPoints *p = find_pointsapi_points(e,pts[i]);
       vec2.push_back(p);
     }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2));
+  std::vector<Material*> mat2;
+  int s3 = mat.size();
+  for(int i=0;i<s3;i++)
+    {
+      Material *m = find_material(e,mat[i]);
+      mat2.push_back(m);
+    }
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms)
+GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms, std::vector<GameApi::MT> mat)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32352,7 +32373,14 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, s
       MatrixArray *p = find_matrix_array(e,ms[i]);
       vec2.push_back(p);
     }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2));
+  std::vector<Material*> mat2;
+  int s3 = mat.size();
+  for(int i=0;i<s3;i++)
+    {
+      Material *m = find_material(e,mat[i]);
+      mat2.push_back(m);
+    }
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2));
 }
 
 
@@ -32550,7 +32578,7 @@ GameApi::ARR GameApi::PolygonApi::matrix_dyn(GameApi::DP dp, int obj)
 class RenderDynWithPrepare : public MainLoopItem
 {
 public:
-  RenderDynWithPrepare(GameApi::Env &e, GameApi::EveryApi &ev, GameApi::DP dp, GameApi::MT mt) : e(e), ev(ev), dp(dp), mt(mt) { }
+  RenderDynWithPrepare(GameApi::Env &e, GameApi::EveryApi &ev, GameApi::DP dp) : e(e), ev(ev), dp(dp) { }
   virtual void Collect(CollectVisitor &vis) {
     DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
     coll->Collect(vis);
@@ -32595,6 +32623,9 @@ public:
       const Point *pts = coll->InstancePoint(obj);
       const Matrix *ms = coll->InstanceMatrix(obj);
 
+      const Material *mat = coll->GetSingleMaterial(obj);
+      GameApi::MT mt = add_material(e,const_cast<Material*>(mat));
+      
       if (!pts && !ms)
 	{
 	  GameApi::ARR simple = ev.polygon_api.simple_dyn(dp,obj);
@@ -32630,10 +32661,9 @@ private:
   GameApi::EveryApi &ev;
   GameApi::ML ml = { -1 };
   GameApi::DP dp;
-  GameApi::MT mt;
   };
 
-GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameApi::MT mt)
+GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp)
 { // TODO, MT is somehow wrong here, should be per-object.
-  return add_main_loop(e,new RenderDynWithPrepare(e,ev,dp,mt));
+  return add_main_loop(e,new RenderDynWithPrepare(e,ev,dp));
 }

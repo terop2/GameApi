@@ -2939,14 +2939,14 @@ class PolygonApi
 public:
 	IMPORT PolygonApi(Env &e);
 	IMPORT ~PolygonApi();
-  IMPORT DP dyn_faces(std::vector<P> vec, MS m);
-  IMPORT DP dyn_faces_point(std::vector<P> vec, std::vector<PTS> pts);
-  IMPORT DP dyn_faces_matrix(std::vector<P> vec, std::vector<MS> ms);
+  IMPORT DP dyn_faces(std::vector<P> vec, MS m, std::vector<MT> mat);
+  IMPORT DP dyn_faces_point(std::vector<P> vec, std::vector<PTS> pts, std::vector<MT> mat);
+  IMPORT DP dyn_faces_matrix(std::vector<P> vec, std::vector<MS> ms, std::vector<MT> mat);
   IMPORT P from_dyn(DP dyn, int obj);
   IMPORT ARR simple_dyn(DP dp, int obj);
   IMPORT ARR points_dyn(DP dp, int obj);
   IMPORT ARR matrix_dyn(DP dp, int obj);
-  IMPORT ML render_dyn(EveryApi &ev, DP dp, MT mt); // materials still broken
+  IMPORT ML render_dyn(EveryApi &ev, DP dp); // materials still broken
   IMPORT ML landscape_height(P p, float height);
   IMPORT P sum(std::vector<P> vec);
   IMPORT P mult(P p, float val);
