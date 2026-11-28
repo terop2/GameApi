@@ -32434,3 +32434,115 @@ GameApi::P GameApi::PolygonApi::from_dyn(GameApi::DP dyn, int obj)
   DynamicFaceCollection *d = find_dynamic_facecoll(e,dyn);
   return add_polygon2(e, new FaceCollectionFromDyn(d,obj),1);
 }
+
+class DynMatrixArray : public MatrixArray
+{
+public:
+  DynMatrixArray(DynamicFaceCollection *faces, int obj) : faces(faces),obj(obj) { }
+  virtual void Collect(CollectVisitor &vis) { faces->Collect(vis); }
+  virtual void HeavyPrepare() { }
+  virtual void Prepare() { faces->Prepare(); }
+  virtual void HandleEvent(MainLoopEvent &event) { }
+  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual int Size() const { return 1; }
+  virtual int MaxSize() const { return Size(); }
+  virtual Matrix Index(int i) const { return faces->Transform(obj); }
+  virtual unsigned int Color(int i) const { return 0xffffffff; }
+  virtual Vector Normal(int i) const { Vector v{0.0,0.0,-400.0}; return v; }
+private:
+  DynamicFaceCollection *faces;
+  int obj;
+};
+
+class DynPointsApiPoints : public PointsApiPoints
+{
+public:
+  DynPointsApiPoints(DynamicFaceCollection *faces, int obj) : faces(faces), obj(obj) { }
+  virtual void Collect(CollectVisitor &vis) { faces->Collect(vis); }
+  virtual void HeavyPrepare() { }
+  virtual void Prepare() { faces->Prepare();  }
+  virtual void HandleEvent(MainLoopEvent &event) { }
+  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual int NumPoints() const
+  {
+    return faces->InstanceCount(obj);
+  }
+  virtual int MaxNumPoints() const {
+
+    return faces->MaxInstanceCount(obj);
+  }
+  virtual Point Pos(int i) const
+  {
+    const Point *ptr = faces->InstancePoint(obj);
+    if (ptr)
+      return ptr[i];
+    return Point(0.0,0.0,0.0);
+  }
+  virtual unsigned int Color(int i) const
+  {
+    return 0xffffffff;
+  }
+  virtual Vector Normal(int i) const { Vector v{0.0,0.0,-400.0}; return v; }
+private:
+  DynamicFaceCollection *faces;
+  int obj;
+};
+
+class DynMatrixArray2 : public MatrixArray
+{
+public:
+  DynMatrixArray2(DynamicFaceCollection *faces, int obj) : faces(faces), obj(obj) { }
+  virtual void Collect(CollectVisitor &vis) { faces->Collect(vis); }
+  virtual void HeavyPrepare() { }
+  virtual void Prepare() { faces->Prepare(); }
+  virtual void HandleEvent(MainLoopEvent &event) { }
+  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual int Size() const { return faces->InstanceCount(obj); }
+  virtual int MaxSize() const { return faces->MaxInstanceCount(obj); }
+  virtual Matrix Index(int i) const {
+    const Matrix *ptr = faces->InstanceMatrix(obj);
+    if (ptr)
+      return ptr[i];
+    return Matrix::Identity();
+  }
+  virtual unsigned int Color(int i) const { return 0xffffffff; }
+  virtual Vector Normal(int i) const { Vector v{0.0,0.0,-400.0}; return v; }
+private:
+  DynamicFaceCollection *faces;
+  int obj;
+};
+
+GameApi::ARR GameApi::PolygonApi::simple_dyn(GameApi::DP dp, int obj)
+{
+  DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
+  MatrixArray *arr = new DynMatrixArray(coll,obj);
+  GameApi::MS ms = add_matrix_array(e,arr);
+  GameApi::P p = from_dyn(dp,obj);
+  
+  ArrayType *type = new ArrayType;
+  type->vec.push_back(p.id);
+  type->vec.push_back(ms.id);
+  return add_array(e,type);
+}
+GameApi::ARR GameApi::PolygonApi::points_dyn(GameApi::DP dp, int obj)
+{
+  DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
+  PointsApiPoints * pts = new DynPointsApiPoints(coll,obj);
+  GameApi::PTS pts2 = add_points_api_points(e,pts);
+  GameApi::P p = from_dyn(dp,obj);
+  ArrayType *type = new ArrayType;
+  type->vec.push_back(p.id);
+  type->vec.push_back(pts2.id);
+  return add_array(e,type);
+}
+GameApi::ARR GameApi::PolygonApi::matrix_dyn(GameApi::DP dp, int obj)
+{
+  DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);
+  MatrixArray * ms = new DynMatrixArray2(coll,obj);
+  GameApi::MS ms2 = add_matrix_array(e,ms);
+  GameApi::P p = from_dyn(dp,obj);
+  ArrayType *type = new ArrayType;
+  type->vec.push_back(p.id);
+  type->vec.push_back(ms2.id);
+  return add_array(e,type);
+}
