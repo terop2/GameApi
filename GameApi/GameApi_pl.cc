@@ -32793,6 +32793,7 @@ public:
 	DynamicFaceCollection *coll = faces[i];
 	coll->Prepare();
       }
+    HeavyPrepare();
   }
   virtual void Collect(CollectVisitor &vis)
   {
