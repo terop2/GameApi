@@ -32546,3 +32546,44 @@ GameApi::ARR GameApi::PolygonApi::matrix_dyn(GameApi::DP dp, int obj)
   type->vec.push_back(ms2.id);
   return add_array(e,type);
 }
+
+GameApi::ML GameApi::PolygonApi::render_dyn(EveryApi &ev, GameApi::DP dp, GameApi::MT mt)
+{ // TODO, MT is somehow wrong here, should be per-object.
+  DynamicFaceCollection *coll = find_dynamic_facecoll(e,dp);  
+  int s = coll->NumObjects();
+  std::vector<GameApi::ML> mls;
+  for(int obj=0;obj<s;obj++)
+    {
+      const Point *pts = coll->InstancePoint(obj);
+      const Matrix *ms = coll->InstanceMatrix(obj);
+
+      if (!pts && !ms)
+	{
+	  GameApi::ARR simple = simple_dyn(dp,obj);
+	  ArrayType *t = find_array(e,simple);
+	  GameApi::P p; p.id = t->vec[0];
+	  GameApi::MS ms; ms.id = t->vec[1];
+	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
+	  mls.push_back(ml);
+	}
+      else if (pts && !ms)
+	{
+	  GameApi::ARR points = points_dyn(dp,obj);
+	  ArrayType *t = find_array(e,points);
+	  GameApi::P p; p.id = t->vec[0];
+	  GameApi::PTS pts; pts.id = t->vec[1];
+	  GameApi::ML ml = ev.materials_api.bind_inst(p,pts,mt);
+	  mls.push_back(ml);
+	}
+      else if(!pts && ms)
+	{
+	  GameApi::ARR matrix = matrix_dyn(dp,obj);
+	  ArrayType *t = find_array(e,matrix);
+	  GameApi::P p; p.id = t->vec[0];
+	  GameApi::MS ms; ms.id = t->vec[1];
+	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
+	  mls.push_back(ml);
+	}
+    }
+  return ev.mainloop_api.array_ml(ev,mls);
+}

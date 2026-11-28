@@ -778,6 +778,13 @@ vec.push_back(ApiItemF(&GameApi::EveryApi::mainloop_api, &GameApi::MainLoopApi::
 			 { "", "400.0" },
 			 "ML", "polygon_api", "landscape_height"));
 #endif
+  vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::render_dyn,
+			 "dyn_render",
+			 { "ev", "dp", "material" },
+			 { "EveryApi&", "DP", "MT" },
+			 { "ev", "", "" },
+			 "ML", "polygon_api", "render_dyn"));
+			 
 #if (ALL==1)||(RENDER_VERTEX_ARRAY_ML2==1)
 vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::render_vertex_array_ml2,
 			 "p_render",
