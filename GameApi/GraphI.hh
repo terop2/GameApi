@@ -636,6 +636,7 @@ public:
 
 class Material;
 
+
 class DynamicFaceCollection : public CollectInterface
 {
 public: // vertex arrays
@@ -656,8 +657,8 @@ public: // vertex arrays
   virtual int InstanceCount(int obj) const=0;
   virtual int MaxInstanceCount(int obj) const=0;
   virtual const Point *InstancePoint(int obj) const=0;
+  virtual const unsigned int *InstanceColor(int obj) const=0;
   virtual const Matrix *InstanceMatrix(int obj) const=0;
-
   virtual const Material *GetSingleMaterial(int obj) const=0;
 };
 

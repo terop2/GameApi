@@ -32248,7 +32248,9 @@ public:
 	    obj->instance_point.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Point p = pts->Pos(i);
+	      unsigned int c = pts->Color(i);
 	      obj->instance_point.push_back(p);
+	      obj->instance_color.push_back(c);
 	    }
 	  }
 	if (is_matrix_instancing)
@@ -32257,7 +32259,9 @@ public:
 	    obj->instance_matrix.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Matrix p = ms2->Index(i);
+	      unsigned int c = pts->Color(i);	      
 	      obj->instance_matrix.push_back(p);
+	      obj->instance_color.push_back(c);
 	    }
 	  }
 
@@ -32280,6 +32284,9 @@ public:
   virtual int InstanceCount(int obj) const { return objects[obj].instancecount; }
   virtual int MaxInstanceCount(int obj) const { return objects[obj].max_instancecount; }
   virtual const Point *InstancePoint(int obj) const { if (is_points_instancing /*objects[obj].is_instances_points*/) return &objects[obj].instance_point[0]; return 0; }
+  virtual const unsigned int *InstanceColor(int obj) const {
+     return &objects[obj].instance_color[0];
+  }
   virtual const Matrix *InstanceMatrix(int obj) const { if (is_matrix_instancing /*objects[obj].is_instances_matrix*/) return &objects[obj].instance_matrix[0]; return 0; }
   virtual const Material *GetSingleMaterial(int obj) const { return objects[obj].mat; }
 private:
@@ -32298,7 +32305,7 @@ private:
     std::vector<Point> instance_point;
     //bool is_instances_matrix;
     std::vector<Matrix> instance_matrix;
-
+    std::vector<unsigned int> instance_color;
     Material *mat;
   };
 private:
@@ -32512,6 +32519,9 @@ public:
   }
   virtual unsigned int Color(int i) const
   {
+    const unsigned int *ptr = faces->InstanceColor(obj);
+    if (ptr)
+      return ptr[i];
     return 0xffffffff;
   }
   virtual Vector Normal(int i) const { Vector v{0.0,0.0,-400.0}; return v; }
@@ -32749,7 +32759,12 @@ public:
     if (obj<coll1->NumObjects()) return coll1->InstanceMatrix(obj);
     return coll2->InstanceMatrix(obj-coll1->NumObjects());
   }
-
+  virtual const unsigned int *InstanceColor(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->InstanceColor(obj);
+    return coll2->InstanceColor(obj-coll1->NumObjects());
+  }
+  
   virtual const Material *GetSingleMaterial(int obj) const
   {
     if (obj<coll1->NumObjects()) return coll1->GetSingleMaterial(obj);
@@ -32866,6 +32881,10 @@ public:
   virtual const Matrix *InstanceMatrix(int obj) const
   {
     return faces[obj_num[obj]]->InstanceMatrix(obj_elem[obj]);
+  }
+  virtual const unsigned int *InstanceColor(int obj) const
+  {
+    return faces[obj_num[obj]]->InstanceColor(obj_elem[obj]);
   }
 
   virtual const Material *GetSingleMaterial(int obj) const
