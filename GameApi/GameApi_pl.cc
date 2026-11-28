@@ -32157,8 +32157,8 @@ class FaceCollectionDynamic : public DynamicFaceCollection
 {
 public:
   FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts, std::vector<Material *> mat) : coll(coll), pts_arr(pts), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms, std::vector<Material *> mat) : coll(coll),ms_arr(ms), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts_, std::vector<Material *> mat) : coll(coll), pts_arr(pts_), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms_, std::vector<Material *> mat) : coll(coll),ms_arr(ms_), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat) { }
 
   
   void Prepare() {
@@ -32180,6 +32180,8 @@ public:
   }
   void HeavyPrepare()
   {
+    if (firsttime) {
+      firsttime = false;
     int objcount = coll.size();
     if (is_points_instancing)
       objcount = std::min(objcount,int(pts_arr.size()));
@@ -32243,6 +32245,7 @@ public:
 	if (is_points_instancing)
 	  {
 	    int s = pts->NumPoints();
+	    std::cout << "NumPoints1:" << s << std::endl;
 	    obj->instance_point.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Point p = pts->Pos(i);
@@ -32251,7 +32254,8 @@ public:
 	  }
 	if (is_matrix_instancing)
 	  {
-	    int s = ms->Size();
+	    int s = ms2->Size();
+	    std::cout << "NumMatrix1:" << s << std::endl;
 	    obj->instance_matrix.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Matrix p = ms2->Index(i);
@@ -32261,8 +32265,8 @@ public:
 
 	
       }
-
     
+    }
   }
   
   virtual int NumObjects() const { return objects.size(); }
@@ -32277,8 +32281,8 @@ public:
   virtual Matrix Transform(int obj) const { return objects[obj].transform; }
   virtual int InstanceCount(int obj) const { return objects[obj].instancecount; }
   virtual int MaxInstanceCount(int obj) const { return objects[obj].max_instancecount; }
-  virtual const Point *InstancePoint(int obj) const { if (objects[obj].is_instances_points) return &objects[obj].instance_point[0]; return 0; }
-  virtual const Matrix *InstanceMatrix(int obj) const { if (objects[obj].is_instances_matrix) return &objects[obj].instance_matrix[0]; return 0; }
+  virtual const Point *InstancePoint(int obj) const { if (is_points_instancing /*objects[obj].is_instances_points*/) return &objects[obj].instance_point[0]; return 0; }
+  virtual const Matrix *InstanceMatrix(int obj) const { if (is_matrix_instancing /*objects[obj].is_instances_matrix*/) return &objects[obj].instance_matrix[0]; return 0; }
   virtual const Material *GetSingleMaterial(int obj) const { return objects[obj].mat; }
 private:
   struct Obj {
@@ -32292,9 +32296,9 @@ private:
     Matrix transform;
     int instancecount;
     int max_instancecount;
-    bool is_instances_points;
+    //bool is_instances_points;
     std::vector<Point> instance_point;
-    bool is_instances_matrix;
+    //bool is_instances_matrix;
     std::vector<Matrix> instance_matrix;
 
     Material *mat;
@@ -32310,6 +32314,7 @@ private:
 
   std::vector<Obj> objects;
   std::vector<Material *> mat;
+  bool firsttime = true;
 };
 GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat)
 {
@@ -32471,7 +32476,7 @@ public:
   virtual void HeavyPrepare() { }
   virtual void Prepare() { faces->Prepare(); }
   virtual void HandleEvent(MainLoopEvent &event) { }
-  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual bool Update(MainLoopEnv &e) { return true; }
   virtual int Size() const { return 1; }
   virtual int MaxSize() const { return Size(); }
   virtual Matrix Index(int i) const { return faces->Transform(obj); }
@@ -32490,10 +32495,11 @@ public:
   virtual void HeavyPrepare() { }
   virtual void Prepare() { faces->Prepare();  }
   virtual void HandleEvent(MainLoopEvent &event) { }
-  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual bool Update(MainLoopEnv &e) { return true; }
   virtual int NumPoints() const
   {
-    return faces->InstanceCount(obj);
+    int res = faces->InstanceCount(obj);
+    return res;
   }
   virtual int MaxNumPoints() const {
 
@@ -32524,7 +32530,7 @@ public:
   virtual void HeavyPrepare() { }
   virtual void Prepare() { faces->Prepare(); }
   virtual void HandleEvent(MainLoopEvent &event) { }
-  virtual bool Update(MainLoopEnv &e) { return false; }
+  virtual bool Update(MainLoopEnv &e) { return true; }
   virtual int Size() const { return faces->InstanceCount(obj); }
   virtual int MaxSize() const { return faces->MaxInstanceCount(obj); }
   virtual Matrix Index(int i) const {
@@ -32625,6 +32631,7 @@ public:
 
       const Material *mat = coll->GetSingleMaterial(obj);
       GameApi::MT mt = add_material(e,const_cast<Material*>(mat));
+
       
       if (!pts && !ms)
 	{
@@ -32655,6 +32662,8 @@ public:
 	}
     }
   ml = ev.mainloop_api.array_ml(ev,mls);
+  MainLoopItem *item = find_main_loop(e,ml);
+  item->Prepare();
   }
 private:
   GameApi::Env &e;
