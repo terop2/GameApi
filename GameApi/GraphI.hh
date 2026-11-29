@@ -662,7 +662,6 @@ public: // vertex arrays
   virtual const Matrix *InstanceMatrix(int obj) const=0;
   virtual const Material *GetSingleMaterial(int obj) const=0;
   virtual const Movement *GetSingleMovement(int obj) const=0;
-  virtual const Fetcher<int> *GetSingleFetcher(int obj) const=0;
 };
 
 

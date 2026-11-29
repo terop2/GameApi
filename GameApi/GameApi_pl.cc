@@ -32156,9 +32156,9 @@ GameApi::PTS GameApi::VoxelApi::snap_pts_to_grid(PTS pts,
 class FaceCollectionDynamic : public DynamicFaceCollection
 {
 public:
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat, std::vector<Movement*> move, std::vector<Fetcher<int>*> fetcher) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat),move(move),fetcher(fetcher) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts_, std::vector<Material *> mat, std::vector<Movement*> move, std::vector<Fetcher<int>*> fetcher) : coll(coll), pts_arr(pts_), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat),move(move),fetcher(fetcher) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms_, std::vector<Material *> mat, std::vector<Movement*> move, std::vector<Fetcher<int>*> fetcher) : coll(coll),ms_arr(ms_), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat),move(move),fetcher(fetcher) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat),move(move) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts_, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll), pts_arr(pts_), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat),move(move) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms_, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll),ms_arr(ms_), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat),move(move) { }
 
   
   void Prepare() {
@@ -32203,7 +32203,6 @@ public:
 
 	obj->mat = mat[o];
 	obj->move = move[o];
-	obj->fetcher = fetcher[o];
 	
 	obj->vertices.reserve(s*3);
 	obj->normals.reserve(s*3);
@@ -32294,7 +32293,6 @@ public:
   virtual const Matrix *InstanceMatrix(int obj) const { if (is_matrix_instancing /*objects[obj].is_instances_matrix*/) return &objects[obj].instance_matrix[0]; return 0; }
   virtual const Material *GetSingleMaterial(int obj) const { return objects[obj].mat; }
   virtual const Movement *GetSingleMovement(int obj) const { return objects[obj].move; }
-  virtual const Fetcher<int> *GetSingleFetcher(int obj) const { return objects[obj].fetcher; }
 private:
   struct Obj {
     std::vector<Point> vertices;
@@ -32314,7 +32312,6 @@ private:
     std::vector<unsigned int> instance_color;
     Material *mat;
     Movement *move;
-    Fetcher<int> *fetcher;
   };
 private:
   std::vector<FaceCollection*> coll;
@@ -32328,10 +32325,9 @@ private:
   std::vector<Obj> objects;
   std::vector<Material *> mat;
   std::vector<Movement *> move;
-  std::vector<Fetcher<int> *> fetcher;
   bool firsttime = true;
 };
-GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat, std::vector<MN> move, std::vector<IF> fetcher)
+GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat, std::vector<MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32355,17 +32351,10 @@ GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, st
       Movement *m = find_move(e,move[i]);
       move2.push_back(m);
     }
-  std::vector<Fetcher<int>*> fetcher2;
-  int s4 = fetcher.size();
-  for(int i=0;i<s4;i++)
-    {
-      Fetcher<int> *m = find_int_fetcher(e,fetcher[i]);
-      fetcher2.push_back(m);
-    }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms,mat2,move2,fetcher2));
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms,mat2,move2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move, std::vector<IF> fetcher)
+GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32395,17 +32384,10 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, st
       Movement *m = find_move(e,move[i]);
       move2.push_back(m);
     }
-  std::vector<Fetcher<int>*> fetcher2;
-  int s5 = fetcher.size();
-  for(int i=0;i<s5;i++)
-    {
-      Fetcher<int> *m = find_int_fetcher(e,fetcher[i]);
-      fetcher2.push_back(m);
-    }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2,fetcher2));
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move, std::vector<IF> fetcher)
+GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32435,15 +32417,8 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, s
       Movement *m = find_move(e,move[i]);
       move2.push_back(m);
     }
-  std::vector<Fetcher<int>*> fetcher2;
-  int s5 = fetcher.size();
-  for(int i=0;i<s5;i++)
-    {
-      Fetcher<int> *m = find_int_fetcher(e,fetcher[i]);
-      fetcher2.push_back(m);
-    }
 
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2,fetcher2));
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2));
 }
 
 
@@ -32724,9 +32699,6 @@ public:
       const Movement *move = coll->GetSingleMovement(obj);
       GameApi::MN mn = add_move(e,const_cast<Movement*>(move));
 
-      const Fetcher<int> *fetcher = coll->GetSingleFetcher(obj);
-      GameApi::IF i = add_int_fetcher(e,const_cast<Fetcher<int>*>(fetcher));
-      
       if (!pts && !ms)
 	{
 	  GameApi::ARR simple = ev.polygon_api.simple_dyn(dp,obj);
@@ -32735,8 +32707,7 @@ public:
 	  GameApi::MS ms; ms.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
 	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
-	  GameApi::ML ml3 = ev.mainloop_api.key_event_sender(ml2,i,"abcdefghijklmnopqrst");
-	  mls.push_back(ml3);
+	  mls.push_back(ml2);
 	}
       else if (pts && !ms)
 	{
@@ -32746,8 +32717,7 @@ public:
 	  GameApi::PTS pts; pts.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst(p,pts,mt);
 	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
-	  GameApi::ML ml3 = ev.mainloop_api.key_event_sender(ml2,i,"abcdefghijklmnopqrst");
-	  mls.push_back(ml3);
+	  mls.push_back(ml2);
 	}
       else if(!pts && ms)
 	{
@@ -32757,8 +32727,7 @@ public:
 	  GameApi::MS ms; ms.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
 	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
-	  GameApi::ML ml3 = ev.mainloop_api.key_event_sender(ml2,i,"abcdefghijklmnopqrst");
-	  mls.push_back(ml3);
+	  mls.push_back(ml2);
 	}
     }
   ml = ev.mainloop_api.array_ml(ev,mls);
@@ -32866,11 +32835,6 @@ public:
   {
     if (obj<coll1->NumObjects()) return coll1->GetSingleMovement(obj);
     return coll2->GetSingleMovement(obj-coll1->NumObjects());
-  }
-  virtual const Fetcher<int> *GetSingleFetcher(int obj) const
-  {
-    if (obj<coll1->NumObjects()) return coll1->GetSingleFetcher(obj);
-    return coll2->GetSingleFetcher(obj-coll1->NumObjects());
   }
 private:
   DynamicFaceCollection *coll1;
@@ -32995,10 +32959,6 @@ public:
   virtual const Movement *GetSingleMovement(int obj) const
   {
     return faces[obj_num[obj]]->GetSingleMovement(obj_elem[obj]);
-  }
-  virtual const Fetcher<int> *GetSingleFetcher(int obj) const
-  {
-    return faces[obj_num[obj]]->GetSingleFetcher(obj_elem[obj]);    
   }
 private:
   std::vector<DynamicFaceCollection*> faces;
