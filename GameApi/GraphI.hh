@@ -635,7 +635,7 @@ public:
 };
 
 class Material;
-
+class Movement;
 
 class DynamicFaceCollection : public CollectInterface
 {
@@ -660,6 +660,7 @@ public: // vertex arrays
   virtual const unsigned int *InstanceColor(int obj) const=0;
   virtual const Matrix *InstanceMatrix(int obj) const=0;
   virtual const Material *GetSingleMaterial(int obj) const=0;
+  virtual const Movement *GetSingleMovement(int obj) const=0;
 };
 
 

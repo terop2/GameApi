@@ -32156,9 +32156,9 @@ GameApi::PTS GameApi::VoxelApi::snap_pts_to_grid(PTS pts,
 class FaceCollectionDynamic : public DynamicFaceCollection
 {
 public:
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts_, std::vector<Material *> mat) : coll(coll), pts_arr(pts_), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat) { }
-  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms_, std::vector<Material *> mat) : coll(coll),ms_arr(ms_), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, MatrixArray *ms, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll),ms(ms), is_simple(true), is_points_instancing(false),is_matrix_instancing(false),mat(mat),move(move) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<PointsApiPoints *> pts_, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll), pts_arr(pts_), is_simple(false),is_points_instancing(true),is_matrix_instancing(false),mat(mat),move(move) { }
+  FaceCollectionDynamic(std::vector<FaceCollection*> coll, std::vector<MatrixArray*> ms_, std::vector<Material *> mat, std::vector<Movement*> move) : coll(coll),ms_arr(ms_), is_simple(false),is_points_instancing(false),is_matrix_instancing(true),mat(mat),move(move) { }
 
   
   void Prepare() {
@@ -32202,6 +32202,7 @@ public:
 	int s = c->NumFaces();
 
 	obj->mat = mat[o];
+	obj->move = move[o];
 	
 	obj->vertices.reserve(s*3);
 	obj->normals.reserve(s*3);
@@ -32232,7 +32233,7 @@ public:
 	  obj->instancecount = 1;
 	  obj->max_instancecount = 1;
 	}
-	if (is_points_instancing) {
+	if (is_points_instancing && pts) {
 	  obj->instancecount = pts->NumPoints();
 	  obj->max_instancecount = pts->NumPoints();
 	}
@@ -32242,10 +32243,11 @@ public:
 	    obj->max_instancecount = ms2->MaxSize();
 	  }
 
-	if (is_points_instancing)
+	if (is_points_instancing && pts)
 	  {
 	    int s = pts->NumPoints();
 	    obj->instance_point.reserve(s);
+	    obj->instance_color.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Point p = pts->Pos(i);
 	      unsigned int c = pts->Color(i);
@@ -32253,13 +32255,14 @@ public:
 	      obj->instance_color.push_back(c);
 	    }
 	  }
-	if (is_matrix_instancing)
+	if (is_matrix_instancing && ms2)
 	  {
 	    int s = ms2->Size();
 	    obj->instance_matrix.reserve(s);
+	    obj->instance_color.reserve(s);
 	    for(int i=0;i<s;i++) {
 	      Matrix p = ms2->Index(i);
-	      unsigned int c = pts->Color(i);	      
+	      unsigned int c = ms2->Color(i);	      
 	      obj->instance_matrix.push_back(p);
 	      obj->instance_color.push_back(c);
 	    }
@@ -32289,6 +32292,7 @@ public:
   }
   virtual const Matrix *InstanceMatrix(int obj) const { if (is_matrix_instancing /*objects[obj].is_instances_matrix*/) return &objects[obj].instance_matrix[0]; return 0; }
   virtual const Material *GetSingleMaterial(int obj) const { return objects[obj].mat; }
+  virtual const Movement *GetSingleMovement(int obj) const { return objects[obj].move; }
 private:
   struct Obj {
     std::vector<Point> vertices;
@@ -32307,6 +32311,7 @@ private:
     std::vector<Matrix> instance_matrix;
     std::vector<unsigned int> instance_color;
     Material *mat;
+    Movement *move;
   };
 private:
   std::vector<FaceCollection*> coll;
@@ -32319,9 +32324,10 @@ private:
 
   std::vector<Obj> objects;
   std::vector<Material *> mat;
+  std::vector<Movement *> move;
   bool firsttime = true;
 };
-GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat)
+GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, std::vector<MT> mat, std::vector<MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32338,10 +32344,17 @@ GameApi::DP GameApi::PolygonApi::dyn_faces(std::vector<GameApi::P> vec, MS m, st
       Material *m = find_material(e,mat[i]);
       mat2.push_back(m);
     }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms,mat2));
+  std::vector<Movement*> move2;
+  int s3 = move.size();
+  for(int i=0;i<s3;i++)
+    {
+      Movement *m = find_move(e,move[i]);
+      move2.push_back(m);
+    }
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,ms,mat2,move2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts, std::vector<GameApi::MT> mat)
+GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, std::vector<GameApi::PTS> pts, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32364,10 +32377,17 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_point(std::vector<GameApi::P> vec, st
       Material *m = find_material(e,mat[i]);
       mat2.push_back(m);
     }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2));
+  std::vector<Movement*> move2;
+  int s4 = move.size();
+  for(int i=0;i<s4;i++)
+    {
+      Movement *m = find_move(e,move[i]);
+      move2.push_back(m);
+    }
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2));
 }
 
-GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms, std::vector<GameApi::MT> mat)
+GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, std::vector<GameApi::MS> ms, std::vector<GameApi::MT> mat, std::vector<GameApi::MN> move)
 {
   std::vector<FaceCollection*> coll;
   int s= vec.size();
@@ -32390,7 +32410,15 @@ GameApi::DP GameApi::PolygonApi::dyn_faces_matrix(std::vector<GameApi::P> vec, s
       Material *m = find_material(e,mat[i]);
       mat2.push_back(m);
     }
-  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2));
+  std::vector<Movement*> move2;
+  int s4 = move.size();
+  for(int i=0;i<s4;i++)
+    {
+      Movement *m = find_move(e,move[i]);
+      move2.push_back(m);
+    }
+
+  return add_dynamic_facecoll(e,new FaceCollectionDynamic(coll,vec2,mat2,move2));
 }
 
 
@@ -32640,6 +32668,8 @@ public:
       const Material *mat = coll->GetSingleMaterial(obj);
       GameApi::MT mt = add_material(e,const_cast<Material*>(mat));
 
+      const Movement *move = coll->GetSingleMovement(obj);
+      GameApi::MN mn = add_move(e,const_cast<Movement*>(move));
       
       if (!pts && !ms)
 	{
@@ -32648,7 +32678,8 @@ public:
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::MS ms; ms.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
-	  mls.push_back(ml);
+	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
+	  mls.push_back(ml2);
 	}
       else if (pts && !ms)
 	{
@@ -32657,7 +32688,8 @@ public:
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::PTS pts; pts.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst(p,pts,mt);
-	  mls.push_back(ml);
+	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
+	  mls.push_back(ml2);
 	}
       else if(!pts && ms)
 	{
@@ -32666,7 +32698,8 @@ public:
 	  GameApi::P p; p.id = t->vec[0];
 	  GameApi::MS ms; ms.id = t->vec[1];
 	  GameApi::ML ml = ev.materials_api.bind_inst_matrix(p,ms,mt);
-	  mls.push_back(ml);
+	  GameApi::ML ml2 = ev.move_api.move_ml(ev,ml,mn);
+	  mls.push_back(ml2);
 	}
     }
   ml = ev.mainloop_api.array_ml(ev,mls);
@@ -32770,7 +32803,11 @@ public:
     if (obj<coll1->NumObjects()) return coll1->GetSingleMaterial(obj);
     return coll2->GetSingleMaterial(obj-coll1->NumObjects());
   }
-
+  virtual const Movement *GetSingleMovement(int obj) const
+  {
+    if (obj<coll1->NumObjects()) return coll1->GetSingleMovement(obj);
+    return coll2->GetSingleMovement(obj-coll1->NumObjects());
+  }
 private:
   DynamicFaceCollection *coll1;
   DynamicFaceCollection *coll2;
@@ -32891,7 +32928,11 @@ public:
   {
     return faces[obj_num[obj]]->GetSingleMaterial(obj_elem[obj]);
   }
-
+  virtual const Movement *GetSingleMovement(int obj) const
+  {
+    return faces[obj_num[obj]]->GetSingleMovement(obj_elem[obj]);
+  }
+  
 private:
   std::vector<DynamicFaceCollection*> faces;
   std::vector<int> obj_num;
