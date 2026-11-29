@@ -2984,7 +2984,7 @@ GameApi::ML GameApi::MainLoopApi::fullscreen_button(EveryApi &ev)
 }
 
 class KeyEventSenderFromFetcher : public MainLoopItem
-{
+{ // this is only used inside DP
 public:
   KeyEventSenderFromFetcher(MainLoopItem *next, Fetcher<int> *fetcher, std::string keys) : next(next), fetcher(fetcher), keys(keys) { }
   virtual void Collect(CollectVisitor &vis) { next->Collect(vis); }
@@ -3013,7 +3013,9 @@ public:
   }
   virtual void handle_event(MainLoopEvent &e)
   {
-    next->handle_event(e);
+    // this must not be enabled because we dont want DP to
+    // listen the key events that are in keys table.
+    //next->handle_event(e);
   }
   virtual std::vector<int> shader_id() { return next->shader_id(); }
 

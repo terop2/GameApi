@@ -288,12 +288,14 @@ std::vector<GameApiItem*> fontapi_functions()
 			 { "", "", "cv" },
 			 "ML", "mainloop_api", "if_keys"));
 #endif
+#if 0
   vec.push_back(ApiItemF(&GameApi::EveryApi::mainloop_api, &GameApi::MainLoopApi::key_event_sender,
 			 "if_send_key",
 			 { "ml", "if", "keys" },
 			 { "ML", "IF", "std::string" },
 			 { "", "", "cvbnmfghj" },
 			 "ML", "mainloop_api", "key_event_sender"));
+#endif
   
 #if 0
 #if (ALL==1)||(ANIM_ML==1)
