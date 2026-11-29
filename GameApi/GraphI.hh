@@ -3360,6 +3360,40 @@ public:
 
 class LoadGltf;
 
+struct TransformObject
+{
+  TransformObject() : scale_x(1.0), scale_y(1.0), scale_z(1.0),scale(false),
+		      rot_x(0.0), rot_y(0.0), rot_z(0.0), rot_w(0.0),rot(false),
+    trans_x(0.0), trans_y(0.0), trans_z(0.0), trans(false), m(Matrix::Identity()), m_enabled(false) { }
+  TransformObject(const TransformObject&o) : scale_x(o.scale_x), scale_y(o.scale_y), scale_z(o.scale_z), scale(o.scale),
+					     rot_x(o.rot_x), rot_y(o.rot_y), rot_z(o.rot_z), rot_w(o.rot_w), rot(o.rot),
+					     trans_x(o.trans_x), trans_y(o.trans_y), trans_z(o.trans_z), trans(o.trans),
+					     m(o.m),m_enabled(o.m_enabled) { }
+  double scale_x, scale_y, scale_z;
+  bool scale;
+  double rot_x, rot_y, rot_z, rot_w;
+  bool rot;
+  double trans_x, trans_y, trans_z;
+  bool trans;
+  Matrix m;
+  bool m_enabled;
+};
+
+
+class GLTFJointMatricesOutput
+{
+public:
+  virtual std::vector<TransformObject> *start()=0;
+  virtual std::vector<TransformObject> *end()=0;
+  virtual std::vector<Matrix> *root()=0;
+  virtual std::vector<Matrix> *root2()=0;
+  virtual std::vector<Matrix> *bind()=0;
+  virtual const std::vector<float> *start_time() const=0;
+  virtual const std::vector<float> *end_time() const=0;
+  virtual int get_max_count() const=0;
+  virtual float get_max_time() const=0;
+};
+
 class GLTFModelInterface : public CollectInterface
 {
 public:

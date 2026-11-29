@@ -32975,3 +32975,4 @@ GameApi::DP GameApi::PolygonApi::dyn_or_array(std::vector<GameApi::DP> vec)
     }
   return add_dynamic_facecoll(e,new DynOrArray(vec2));
 }
+

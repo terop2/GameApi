@@ -8368,24 +8368,6 @@ GameApi::MS scale_to_gltf_size_inv(GameApi::EveryApi &ev, GameApi::P p, GameApi:
 
 
 
-struct TransformObject
-{
-  TransformObject() : scale_x(1.0), scale_y(1.0), scale_z(1.0),scale(false),
-		      rot_x(0.0), rot_y(0.0), rot_z(0.0), rot_w(0.0),rot(false),
-    trans_x(0.0), trans_y(0.0), trans_z(0.0), trans(false), m(Matrix::Identity()), m_enabled(false) { }
-  TransformObject(const TransformObject&o) : scale_x(o.scale_x), scale_y(o.scale_y), scale_z(o.scale_z), scale(o.scale),
-					     rot_x(o.rot_x), rot_y(o.rot_y), rot_z(o.rot_z), rot_w(o.rot_w), rot(o.rot),
-					     trans_x(o.trans_x), trans_y(o.trans_y), trans_z(o.trans_z), trans(o.trans),
-					     m(o.m),m_enabled(o.m_enabled) { }
-  double scale_x, scale_y, scale_z;
-  bool scale;
-  double rot_x, rot_y, rot_z, rot_w;
-  bool rot;
-  double trans_x, trans_y, trans_z;
-  bool trans;
-  Matrix m;
-  bool m_enabled;
-};
 void print_transform(TransformObject o)
 {
   std::cout << "Scale:" << o.scale_x << " " << o.scale_y << " " << o.scale_z << std::endl;
@@ -12777,7 +12759,7 @@ bool find_joint_cache(MainLoopItem *item)
   return false;
 }
 
-class GLTFJointMatrices : public MainLoopItem
+class GLTFJointMatrices : public MainLoopItem, public GLTFJointMatricesOutput
 {
 public:
   GLTFJointMatrices(GLTFJointMatrices *prev, GameApi::Env &env, GameApi::EveryApi &ev, GLTFModelInterface *interface, int skin_num, int animation, int time_index, MainLoopItem *next, bool has_anim) : prev(prev), env(env), ev(ev), interface(interface), skin_num(skin_num), animation(animation), time_index(time_index),next(next), has_anim(has_anim) { firsttime=true; max_joints = 200; max_count=0; max_time=0.0; }
@@ -15083,7 +15065,7 @@ public:
     }
     
     if (keypressed && !curr_done) {
-      GLTFJointMatrices *joints_0 = static_cast<GLTFJointMatrices *>(ml_orig);
+      GLTFJointMatricesOutput *joints_0 = static_cast<GLTFJointMatricesOutput *>(static_cast<GLTFJointMatrices*>(ml_orig));
       current_vec.assign(joints_0->root()->size(), -1);
     }
     
@@ -15113,7 +15095,7 @@ public:
     
     // Shader and joint matrix logic
     auto sh_ids = ml_orig->shader_id();
-    GLTFJointMatrices *joints_0 = static_cast<GLTFJointMatrices *>(ml_orig);
+    GLTFJointMatricesOutput *joints_0 = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(ml_orig));
     auto *start_0 = joints_0->start();
     auto *r_0 = joints_0->root();
     auto *bind = joints_0->bind();
@@ -15155,7 +15137,7 @@ public:
     const std::vector<float> *current_end_time = nullptr;
     
     int t = items.size()-1;
-    GLTFJointMatrices *joints = static_cast<GLTFJointMatrices *>(items[t]);
+    GLTFJointMatricesOutput *joints = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(items[t]));
     auto *start_time = joints->start_time();
     auto *end_time = joints->end_time();
 	    
@@ -15171,7 +15153,7 @@ public:
       current = -1;
       int tt = ii<int(current_item_vec.size())?current_item_vec[ii]:0;
       for (int t = tt; t < int(items.size()); ++t) {
-	GLTFJointMatrices *joints = static_cast<GLTFJointMatrices *>(items[t]);
+	GLTFJointMatricesOutput *joints = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(items[t]));
 	auto *start_time = joints->start_time();
 	auto *end_time = joints->end_time();
 	
@@ -15191,7 +15173,7 @@ public:
 	{
 	  //frame_firsttime=true;
 	  for (int t = 0; t < int(items.size()); ++t) {
-	    GLTFJointMatrices *joints = static_cast<GLTFJointMatrices *>(items[t]);
+	    GLTFJointMatricesOutput *joints = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(items[t]));
 	    auto *start_time = joints->start_time();
 	    auto *end_time = joints->end_time();
 
@@ -15210,7 +15192,7 @@ public:
     
       if (int(items.size())<1) return;
       if (current == -1) {
-	GLTFJointMatrices *joints = static_cast<GLTFJointMatrices *>(items[0]);
+	GLTFJointMatricesOutput *joints = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(items[0]));
 	auto *start_time = joints->start_time();
 	auto *end_time = joints->end_time();
 	current_start_time = start_time;
@@ -15244,7 +15226,7 @@ public:
 	    
             //current_vec[ii] = current;
 
-      GLTFJointMatrices *joints = static_cast<GLTFJointMatrices *>(items[current]);
+      GLTFJointMatricesOutput *joints = static_cast<GLTFJointMatricesOutput*>(static_cast<GLTFJointMatrices *>(items[current]));
       auto *start = joints->start();
       auto *end = joints->end();
       auto *r = joints->root();
@@ -17496,3 +17478,4 @@ GameApi::TF GameApi::MainLoopApi::tf_join(GameApi::EveryApi &ev, TF tf)
   GLTFModelInterface *i = find_gltf(e,tf);
   return add_gltf(e, new GLTFJoin(ev,i));
 }
+
