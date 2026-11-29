@@ -2982,3 +2982,50 @@ GameApi::ML GameApi::MainLoopApi::fullscreen_button(EveryApi &ev)
 {
   return add_main_loop(e, new FullscreenButton(e,ev));
 }
+
+class KeyEventSenderFromFetcher : public MainLoopItem
+{
+public:
+  KeyEventSenderFromFetcher(MainLoopItem *next, Fetcher<int> *fetcher, std::string keys) : next(next), fetcher(fetcher), keys(keys) { }
+  virtual void Collect(CollectVisitor &vis) { next->Collect(vis); }
+  virtual void HeavyPrepare() { }
+  virtual void Prepare() { }
+  virtual void FirstFrame() { }
+  virtual void execute(MainLoopEnv &e)
+  {
+    int val = fetcher->get();
+    if (val != old_val)
+      {
+	old_val = val;
+	char ch = val>=0&&val<keys.size()?keys[val]:'@';
+	if (ch!='@')
+	  {
+	    MainLoopEvent event;
+	    event.type = 0x300;
+	    event.ch = ch;
+	    next->handle_event(event);
+	    event.type = 0x301;
+	    event.ch = ch;
+	    next->handle_event(event);
+	  }
+      }
+    next->execute(e);
+  }
+  virtual void handle_event(MainLoopEvent &e)
+  {
+    next->handle_event(e);
+  }
+  virtual std::vector<int> shader_id() { return next->shader_id(); }
+
+private:
+  MainLoopItem *next;
+  Fetcher<int> *fetcher;
+  std::string keys;
+  mutable int old_val;
+};
+GameApi::ML GameApi::MainLoopApi::key_event_sender(ML ml, IF i, std::string keys)
+{
+  Fetcher<int> *ii = find_int_fetcher(e,i);
+  MainLoopItem *item = find_main_loop(e,ml);
+  return add_main_loop(e,new KeyEventSenderFromFetcher(item,ii,keys));
+}
