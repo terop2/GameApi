@@ -32524,11 +32524,20 @@ class DynPointsApiPoints : public PointsApiPoints
 {
 public:
   DynPointsApiPoints(DynamicFaceCollection *faces, int obj) : faces(faces), obj(obj) { }
-  virtual void Collect(CollectVisitor &vis) { faces->Collect(vis); }
-  virtual void HeavyPrepare() { }
-  virtual void Prepare() { faces->Prepare();  }
+  virtual void Collect(CollectVisitor &vis) {
+    faces->Collect(vis);
+    vis.register_obj(this);
+  }
+  virtual void HeavyPrepare() {
+    point_ptr = faces->InstancePoint(obj);
+    color_ptr = faces->InstanceColor(obj);
+  }
+  virtual void Prepare() { faces->Prepare(); HeavyPrepare(); }
   virtual void HandleEvent(MainLoopEvent &event) { }
-  virtual bool Update(MainLoopEnv &e) { return true; }
+  virtual bool Update(MainLoopEnv &e) {
+    point_ptr = faces->InstancePoint(obj);
+    color_ptr = faces->InstanceColor(obj);
+    return true; }
   virtual int NumPoints() const
   {
     int res = faces->InstanceCount(obj);
@@ -32540,14 +32549,14 @@ public:
   }
   virtual Point Pos(int i) const
   {
-    const Point *ptr = faces->InstancePoint(obj);
+    const Point *ptr = point_ptr;
     if (ptr)
       return ptr[i];
     return Point(0.0,0.0,0.0);
   }
   virtual unsigned int Color(int i) const
   {
-    const unsigned int *ptr = faces->InstanceColor(obj);
+    const unsigned int *ptr = color_ptr;
     if (ptr)
       return ptr[i];
     return 0xffffffff;
@@ -32556,30 +32565,49 @@ public:
 private:
   DynamicFaceCollection *faces;
   int obj;
+  const Point *point_ptr = 0;
+  const unsigned int *color_ptr = 0;
 };
 
 class DynMatrixArray2 : public MatrixArray
 {
 public:
   DynMatrixArray2(DynamicFaceCollection *faces, int obj) : faces(faces), obj(obj) { }
-  virtual void Collect(CollectVisitor &vis) { faces->Collect(vis); }
-  virtual void HeavyPrepare() { }
-  virtual void Prepare() { faces->Prepare(); }
+  virtual void Collect(CollectVisitor &vis) {
+    faces->Collect(vis);
+    vis.register_obj(this);
+  }
+  virtual void HeavyPrepare() {
+    matrix_ptr = faces->InstanceMatrix(obj);    
+    color_ptr = faces->InstanceColor(obj);
+  }
+  virtual void Prepare() { faces->Prepare(); HeavyPrepare(); }
   virtual void HandleEvent(MainLoopEvent &event) { }
-  virtual bool Update(MainLoopEnv &e) { return true; }
+  virtual bool Update(MainLoopEnv &e) {
+    matrix_ptr = faces->InstanceMatrix(obj);
+    color_ptr = faces->InstanceColor(obj);
+    return true;
+  }
   virtual int Size() const { return faces->InstanceCount(obj); }
   virtual int MaxSize() const { return faces->MaxInstanceCount(obj); }
   virtual Matrix Index(int i) const {
-    const Matrix *ptr = faces->InstanceMatrix(obj);
+    const Matrix *ptr = matrix_ptr; 
     if (ptr)
       return ptr[i];
     return Matrix::Identity();
   }
-  virtual unsigned int Color(int i) const { return 0xffffffff; }
+  virtual unsigned int Color(int i) const {
+    const unsigned int *ptr = color_ptr;
+    if (ptr)
+      return ptr[i];
+    return 0xffffffff;
+  }
   virtual Vector Normal(int i) const { Vector v{0.0,0.0,-400.0}; return v; }
 private:
   DynamicFaceCollection *faces;
   int obj;
+  const Matrix *matrix_ptr = 0;
+  const unsigned int *color_ptr = 0;
 };
 
 GameApi::ARR GameApi::PolygonApi::simple_dyn(GameApi::DP dp, int obj)
