@@ -22,6 +22,7 @@
          and delta_x and delta_y (to position the model)                                                                                                
     -->
     <script>
+      var is_landscape=true;
       let wd = 800-28;
       let hd = 600-28;
       let delta_x=0;
@@ -43,7 +44,12 @@
     <script>
 function resize_event2(wd,hd,delta_x,delta_y,container_width,container_height,enable_debug_border) {
     return function (event) {
-      if (window.self !== window.top)
+    var mobile = false;
+    var agent = navigator.userAgent;
+    if (agent.indexOf("Mobile") != -1) mobile = true;
+	if (!mobile || !is_landscape) {
+
+	//if (window.self !== window.top)
       { // we're inside iframe, use iframe dimensions
 	  wd = window.innerWidth-28;
 	  hd = window.innerHeight-28;
@@ -80,7 +86,13 @@ c.style.top = (delta_y + cc.offsetTop + (cc.clientHeight-hd)/2).toString() + "px
             c.height = (hd)*dpr;
 
           } else window.setTimeout(function() { resize_event2(wd,hd,delta_x,delta_y,container_width,container_height,enable_debug_border)(null); }, 100);
-      }
+          }
+    }
+    if (mobile&&is_landscape)
+    {
+
+	set_mobile_landscape_mode();
+    }
 }
 window.addEventListener("resize", function() {
    resize_event2(wd,hd,delta_x,delta_y,container_width,container_height,enable_debug_border)(null);

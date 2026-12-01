@@ -101,6 +101,68 @@ function check_em() {
     }
 }
 
+function module_deps() {
+    if (Module && g_ready_bit==1) {
+
+    var el = document.getElementById("iframe");
+    var el2 = document.getElementById("canvas");
+    var c = document.getElementById("container");
+	
+    let rect = el2.getBoundingClientRect();
+    let wd = rect.width;
+	let hd = rect.height;
+	try {
+	Module.ccall('set_aspect', null, ['number','number'], [16,9], {async:true});
+	} catch(e) { console.log(e); }
+	try {
+    Module.ccall("set_resize_event", null, ["number", "number"], [wd,hd], {async:true});
+	} catch(e) { console.log(e); }
+    var c = document.getElementById("container");
+    var el2 = document.getElementById("canvas");
+        const dpr = window.devicePixelRatio || 2;
+	
+	c.style.width = (wd)*dpr;
+	c.style.height = (hd)*dpr;
+        c.width = (wd)*dpr;
+        c.height = (hd)*dpr;
+	el2.width=(wd)*dpr;
+	el2.height=(hd)*dpr;
+	
+	try {
+	    Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
+	    Module.ccall('set_deploy_scale_matrix', null, ['number'], [1], {asynd:true});
+	} catch(e) { console.log(e); }
+
+    var el = document.getElementById("iframe");
+    var el2 = document.getElementById("canvas");
+    var c = document.getElementById("container");
+	} else {
+	    setTimeout(function() {module_deps() },100);
+	}
+}
+
+function set_mobile_landscape_mode()
+{    
+    var el = document.getElementById("iframe");
+    var el2 = document.getElementById("canvas");
+    var c = document.getElementById("container");
+    el2.style.position="fixed";
+    el2.style.z_index="10";
+    el2.style.transform="translate(76%,0px) scale(1.0,1.5) rotate(90deg)";
+    el2.style.transformOrigin="top left";
+    
+    el2.top="100vw";
+    
+    el2.style.width="350px";
+    el2.style.left="40px";
+    el2.style.height="300px";
+    el2.width="800px";
+    el2.height="600px";
+    setTimeout(function() { module_deps() },100);
+
+}
+
+
 function check_emscripten_running()
 {
     //console.log("HEP");
@@ -142,6 +204,11 @@ function load_emscripten()
     script.setAttribute("id","ourscript");
     script.setAttribute("src", src);
     document.getElementsByTagName("head")[0].appendChild(script);
+
+    if (mobile&&is_landscape ||1)
+    {
+	set_mobile_landscape_mode();
+    }
 }
 load_emscripten();
                                                                         

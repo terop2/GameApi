@@ -40962,6 +40962,15 @@ KP extern "C" void set_meshpage_landscape(int i)
   if (i==0) { g_meshpage_landscape=false; }
   if (i==1) { g_meshpage_landscape=true; }
 }
+Matrix g_deploy_scale_matrix = Matrix::Identity();
+KP extern "C" void set_deploy_scale_matrix(int i)
+{ // not doing anything 
+  if (i==0) { g_deploy_scale_matrix=Matrix::Identity(); }
+  if (i==1)
+    {
+      g_deploy_scale_matrix=Matrix::Scale(4.0,4.0,1.00);
+    }
+}
 
 
 
@@ -40988,6 +40997,8 @@ Matrix get_aspect_matrix()
   ww=1.0/ww;
   hh=1.0/hh;
   Matrix m = Matrix::Scale(ww,hh,1.0);
+  //m = g_deploy_scale_matrix * m;
+  //m = Matrix::Identity();
   return m;
 }
 
