@@ -205,7 +205,7 @@ function load_emscripten()
     script.setAttribute("src", src);
     document.getElementsByTagName("head")[0].appendChild(script);
 
-    if (mobile&&is_landscape ||1)
+    if (mobile&&is_landscape)
     {
 	set_mobile_landscape_mode();
     }
