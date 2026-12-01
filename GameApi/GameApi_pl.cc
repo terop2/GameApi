@@ -3676,7 +3676,7 @@ EXPORT GameApi::P GameApi::PolygonApi::cone(int numfaces, PT p1, PT p2, float ra
 {
     Point *pp1 = find_point(e,p1);
     Point *pp2 = find_point(e,p2);
-    FaceCollection *coll = new ConeElem(numfaces, *pp1, *pp2, rad1, rad2);
+    FaceCollection *coll = new ConeElem(numfaces, *pp1, *pp2, rad2, rad1);
     return add_polygon(e, coll,1);
 }
 
