@@ -33,6 +33,8 @@ copy_it bootstrap_slate.min.css
 #copy_it bootstrap.bundle.min.js
 #copy_it itch_3d_model_viewer.php
 #copy_it itch_zip_converter.php
+copy_it AI_submit.php
+copy_it AI_display.php
 copy_it mesh_css.css
 copy_it .htaccess
 #copy_it error.php

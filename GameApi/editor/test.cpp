@@ -269,6 +269,7 @@ extern int g_has_wayland;
 extern volatile GameApi::W g_progress_dialog;
 extern std::vector<std::string> g_prog_labels;
 extern GameApi::EveryApi *g_everyapi2;
+extern GameApi::EveryApi *g_everyapi;
 extern GameApi::FtA g_atlas;
 extern GameApi::BM g_atlas_bm;
 extern GameApi::GuiApi *g_everyapi_gui;
@@ -1679,6 +1680,7 @@ public:
 		g_prog_labels = std::vector<std::string>();
 		g_prog_labels.push_back("");
 		g_everyapi2 = env->ev;
+		g_everyapi = env->ev;
 		g_atlas = env->atlas;
 		g_atlas_bm = env->atlas_bm;
 		
@@ -4709,6 +4711,7 @@ printf("DLC 4181720 subscribed: %s\n", SteamApps()->BIsSubscribedApp(4181720) ? 
 	Env *e2 = new Env;
   Env &e = *e2;
   EveryApi ev(*e2);
+  g_everyapi = &ev;
 
   //#ifdef STEAM
 #ifdef WINDOWS

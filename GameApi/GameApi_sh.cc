@@ -1,6 +1,7 @@
 
 #include "GameApi_h.hh"
 #include "GameApi.hh"
+bool is_mobile(GameApi::EveryApi &ev);
 
 EXPORT GameApi::ShaderApi::ShaderApi(Env &e) : e(e)
 {
@@ -55,6 +56,11 @@ void GameApi::ShaderApi::set_default_projection_1(SH shader, std::string name)
   scale_x = float(android_screen_sx)/float(screen_sx);
   scale_y = float(android_screen_sy)/float(screen_sy);
 #endif
+  if (is_mobile(*g_everyapi)) {
+    scale_x = float(android_screen_sx)/float(screen_sx);
+    scale_y = float(android_screen_sy)/float(screen_sy);
+  }
+
   float fovy = 90.0 * 3.14159265/180.0f;
 
   Matrix m = Matrix::Perspective(fovy /*80.0*/, (double)(screen_sx*scale_x)/(screen_sy*scale_y), 10.1, 1600.0)*get_aspect_matrix();

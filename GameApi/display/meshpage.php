@@ -1091,13 +1091,13 @@ Chrome: chrome://flags -> experimental quic protocol -> enabled
 
 <h2>Is there a 3d model viewer that uses your engine?</h2>
 
-Yes. It's <a href="<?php echo $https ?>://<?php echo $site ?>/view.php" target="_blank">here</a>
+Yes. It's <a href="<?php echo $https ?>://<?php echo $site ?>/view.php" target="_blank" rel="noopener noreferrer">here</a>
 
 Useful other sites which you can drag and drop content to the viewer are at least:
 <ul>
-<li><a href="https://sketchfab.com/3d-models?date=week&features=downloadable&sort_by=-likeCount" target="_blank">sketchfab</a>
-<li><a href="https://www.thingiverse.com/" target="_blank">Thingiverse</a>
-<li><a href="https://polyhaven.com/" target="_blank">PolyHaven</a>
+<li><a href="https://sketchfab.com/3d-models?date=week&features=downloadable&sort_by=-likeCount" target="_blank" rel="noopener noreferrer">sketchfab</a>
+<li><a href="https://www.thingiverse.com/" target="_blank" rel="noopener noreferrer">Thingiverse</a>
+<li><a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">PolyHaven</a>
 </ul>
 
 Useful other sites with gltf viewing capability in web:
@@ -1403,11 +1403,14 @@ On my laptop I get the following benchmarks(this test: <a href="<?php echo $http
 
 <b>Engine download:</b><p>
 <ul>
-<li><b>Engine deploy package:</b> <a href="https://meshpage.org/AI_engine.zip" download>AI_engine.zip</a>. 
+<li><b>Test engine here:</b> <a href="https://meshpage.org/AI_submit.php" target="_blank">AI_submit.php</a>. 
+<p>
 <li><b>Claude context file:</b> <a href="https://meshpage.org/AI_engine_claude.txt" download>AI_engine_claude.txt</a>.
 <li><b>Claude base example:</b> <a href="https://meshpage.org/AI_engine_claude_example_script.txt" download>AI_engine_claude_example_script.txt</a>.
 <li><b>github repo:</b> https://github.com/terop2/GameApi more_stable branch
-<li><b>Link to claude.ai:</b> <a href="https://claude.ai">claude.ai</a>.
+<p>
+<li><b>Link to claude.ai:</b> <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>.
+<li><b>Engine deploy package:</b>(needs web server) <a href="https://meshpage.org/AI_engine.zip" download>AI_engine.zip</a>.
 </ul>
 <p>
 Usage instructions:
@@ -1428,6 +1431,12 @@ Other instructions/claude/<b>sonnet5.5</b> probably needs to know this info:
 Instructions for claude/<b>fable5.2</b>:
 <ul>
 <li>can ask to fix <b>z-fighting</b> on specific elements if you see flicker in the end result.
+<li><b>glb animation</b> files need to have <b>skeleton</b> included
+<li><b>matrix stack order</b> needs to be checked.
+</ul>
+<p>
+Instructions for claude/<b>opus 5.5</b>:
+<ul>
 <li><b>glb animation</b> files need to have <b>skeleton</b> included
 <li><b>matrix stack order</b> needs to be checked.
 </ul>
@@ -3478,7 +3487,11 @@ window.Module.locateFile = function(path, prefix) {
             return window.wasmJSUrl;
         }
 return prefix+path+"?<?php echo filemtime("engine_highmem.js") ?>"; }*/
-  const dpr = window.devicePixelRatio || 2;
+var agent = navigator.userAgent;
+var mobile = false;
+if (agent.indexOf("Mobile") != -1) mobile = true;
+var dpr = window.devicePixelRatio || 2;
+//if (mobile) dpr=1;
 Module.arguments = [
 
 <?php
@@ -3635,23 +3648,29 @@ elem.style.width = (wd).toString() + "px";
 
   iframe.style.width = (wd).toString() + "px";
   iframe.style.height = (hd).toString() + "px";
-  const dpr = window.devicePixelRatio || 2;
+  var agent = navigator.userAgent;
+  var mobile = false;
+  if (agent.indexOf("Mobile") != -1) mobile = true;
+  var dpr = window.devicePixelRatio || 2;
+  //if (mobile) dpr=1;
   iframe.width = (wd)*dpr;
   iframe.height = (hd)*dpr;
 
   var iframe3 = document.getElementById("iframe");
   iframe3.style.width = (wd).toString() + "px";
   iframe3.style.height = (hd).toString() + "px";
-  const dpr3 = window.devicePixelRatio || 2;
-  iframe3.width = (wd)*dpr;
-  iframe3.height = (hd)*dpr;
+  var dpr3 = window.devicePixelRatio || 2;
+  //if (mobile) dpr3=1;
+  iframe3.width = (wd)*dpr3;
+  iframe3.height = (hd)*dpr3;
 
   var iframe2 = document.getElementById("canvas2");
   if (!iframe2) return;
   iframe2.style.width = (wd).toString() + "px";
   iframe2.style.height = (hd).toString() + "px";
 
-  const dpr2 = window.devicePixelRatio || 2;
+  var dpr2 = window.devicePixelRatio || 2;
+  //if (mobile) dpr2=1;
   iframe2.width = (wd)*dpr2;
   iframe2.height = (hd)*dpr2;
 
@@ -3800,7 +3819,12 @@ if ($mobile == "yes") {
    echo "el2.style.top=\"125px\";\n";
    //echo "el.width=\"800\";\n";
    //echo "el.height=\"600\";\n";
-   echo "const dpr = window.devicePixelRatio || 1;";
+echo "var agent = navigator.userAgent;\n";
+echo "var mobile = false;\n";
+echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
+
+     echo "var dpr = window.devicePixelRatio || 1;";
+     //echo "if (mobile) dpr=1;\n";
    echo "el2.width=800+340-25;\n";
    echo "el2.height=600+340-120;\n";
    echo "Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});";

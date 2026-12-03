@@ -77,10 +77,8 @@ std::string GetContentInstallDir(bool b);
 
 std::string deploy_replace_string(std::string val, std::string repl, std::string subst);
 
-#ifdef ANDROID
 float android_screen_sx = 830.0; //800.0*(2340.0/1080.0*600.0/800.0);
 float android_screen_sy = 630.0;
-#endif
 
 std::string replace_deploy_url(std::string home)
 {
@@ -40962,13 +40960,33 @@ KP extern "C" void set_meshpage_landscape(int i)
   if (i==0) { g_meshpage_landscape=false; }
   if (i==1) { g_meshpage_landscape=true; }
 }
+
+#ifdef EMSCRIPTEN
+IMPORT EM_JS(double, getDevicePixelRatio, (), {
+    /*
+    var agent = navigator.userAgent;
+    var mobile = false;
+    if (agent.indexOf("Mobile") != -1) mobile = true;
+    if (mobile) return 1.0;
+    */
+    return (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 2.0;
+});
+#else
+double getDevicePixelRatio() { return 1.0; }
+#endif
+IMPORT double getDevicePixelRatio2() { return getDevicePixelRatio(); }
 Matrix g_deploy_scale_matrix = Matrix::Identity();
+bool g_deploy=false;
 KP extern "C" void set_deploy_scale_matrix(int i)
 { // not doing anything 
-  if (i==0) { g_deploy_scale_matrix=Matrix::Identity(); }
+  if (i==0) { g_deploy=false; g_dpr = getDevicePixelRatio();
+    std::cout << "Deploy scale:" << g_deploy << std::endl;
+  }
   if (i==1)
     {
-      g_deploy_scale_matrix=Matrix::Scale(4.0,4.0,1.00);
+      g_deploy=true;
+      g_dpr = 1;
+      std::cout << "Deploy scale:" << g_deploy << std::endl;
     }
 }
 

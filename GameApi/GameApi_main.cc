@@ -4,6 +4,8 @@
 #ifdef EMSCRIPTEN
 #include <emscripten.h>
 #endif
+IMPORT extern GameApi::EveryApi *g_everyapi;
+bool is_mobile(GameApi::EveryApi &ev);
 
 #define NO_MV 1
 
@@ -554,6 +556,11 @@ EXPORT void GameApi::MainLoopApi::init_3d(SH sh, int screen_width, int screen_he
   scale_x = float(android_screen_sx)/float(screenx);
   scale_y = float(android_screen_sy)/float(screeny);
 #endif
+  if (is_mobile(*g_everyapi)) {
+    scale_x = float(android_screen_sx)/float(screenx);
+    scale_y = float(android_screen_sy)/float(screeny);
+  }
+
   float fovy = 90.0 * 3.14159265/180.0f;
   
   Matrix m = Matrix::Perspective(fovy /*90.0*double(screeny*scale_y)/double(screenx*scale_x)*/, (double)(screenx*scale_x)/(screeny*scale_y), 10.1, 1600.0) * get_aspect_matrix(); // 10.1 60000.0
@@ -797,6 +804,10 @@ EXPORT void GameApi::MainLoopApi::switch_to_3d(bool b, SH sh, int screenx, int s
   scale_x = float(android_screen_sx)/float(screenx);
   scale_y = float(android_screen_sy)/float(screeny);
 #endif
+  if (is_mobile(*g_everyapi)) {
+    scale_x = float(android_screen_sx)/float(screenx);
+    scale_y = float(android_screen_sy)/float(screeny);
+  }
 
   float fovy = 90.0 * 3.14159265/180.0f;
       
@@ -2150,7 +2161,11 @@ void GameApi::MainLoopApi::execute_ml(GameApi::EveryApi &ev, ML ml, SH color, SH
   scale_x = float(android_screen_sx)/float(screenx);
   scale_y = float(android_screen_sy)/float(screeny);
 #endif
-  
+  if (is_mobile(ev)) {
+    scale_x = float(android_screen_sx)/float(screenx);
+    scale_y = float(android_screen_sy)/float(screeny);
+  }
+
   if (ml.id<0) { std::cout << "execute_ml rejected " << ml.id << std::endl; return; }
   MainLoopItem *item = find_main_loop(e, ml);
   if (!item) { std::cout << "execute_ml rejected item=NULL with ml.id=" << ml.id << std::endl; /*check_main_loop_array(e);*/ return; }
@@ -3348,7 +3363,11 @@ GameApi::M GameApi::MainLoopApi::in_P(EveryApi &ev, bool is_3d)
   scale_x = float(android_screen_sx)/float(screenx);
   scale_y = float(android_screen_sy)/float(screeny);
 #endif
-
+  if (is_mobile(ev)) {
+    scale_x = float(android_screen_sx)/float(screenx);
+    scale_y = float(android_screen_sy)/float(screeny);
+  }
+  
   
   if (is_3d)
     {

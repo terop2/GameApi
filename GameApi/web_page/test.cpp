@@ -255,10 +255,7 @@ void out_of_memory()
   abort();
 }
 
-EM_JS(double, getDevicePixelRatio, (), {
-    return (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 2.0;
-});
-
+IMPORT double getDevicePixelRatio2();
 extern double g_dpr;
 
 
@@ -301,7 +298,7 @@ int main(int argc, char *argv[]) {
   g_everyapi = &ev;
 
 
-  double dpr = getDevicePixelRatio();
+  double dpr = getDevicePixelRatio2();
   g_dpr = dpr;
   
   int w_width = 800*dpr;

@@ -16,6 +16,9 @@
 #endif
 #endif
 
+bool is_mobile(GameApi::EveryApi &ev);
+
+
 // NOT WORKING
 //#ifdef EMSCRIPTEN
 //#define USE_VIDEO 1
@@ -3382,13 +3385,92 @@ EXPORT GameApi::P GameApi::PolygonApi::quad_y(float x1, float x2,
   return add_polygon(e,coll,1);
 }
 extern bool g_turn_to_2d_enabled;
+extern double g_dpr;
+extern bool g_deploy;
+
+class FullScreenQuad : public FaceCollection
+{
+public:
+  FullScreenQuad(GameApi::Env &e, GameApi::EveryApi &ev) :e(e), ev(ev) { }
+  virtual std::string name() const { return "FullScreenQuad"; }
+  virtual int NumFaces() const {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->NumFaces();
+  }
+  virtual int NumPoints(int face) const
+  {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->NumPoints(face);
+  }
+  virtual Point FacePoint(int face, int point) const
+  {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->FacePoint(face,point);
+  }
+  virtual Vector PointNormal(int face, int point) const
+  {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->PointNormal(face,point);
+  }
+  virtual float Attrib(int face, int point, int id) const { return 0.0; }
+  virtual int AttribI(int face, int point, int id) const { return 0; }
+  virtual unsigned int Color(int face, int point) const
+  {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->Color(face,point);
+  }
+  virtual Point2d TexCoord(int face, int point) const
+  {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->TexCoord(face,point);
+  }
+  virtual float TexCoord3(int face, int point) const {
+
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->TexCoord3(face,point);
+
+  }
+  virtual VEC4 Joints(int face, int point) const {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->Joints(face,point);
+  }
+  virtual VEC4 Weights(int face, int point) const {
+    FaceCollection *coll = find_facecoll(e,res);
+    return coll->Weights(face,point);
+  }
+
+  void Prepare()
+  {
+    HeavyPrepare();
+  }
+  void Collect(CollectVisitor &vis)
+  {
+    vis.register_obj(this);
+  }
+  void HeavyPrepare()
+  {
+  int sx = ev.mainloop_api.get_screen_sx();
+  int sy = ev.mainloop_api.get_screen_sy();
+  sx/=g_dpr;
+  sy/=g_dpr;
+  if (g_dpr>1.5)
+    {
+      sx*=2.5;
+      sy*=2.5;
+    }
+  res = ev.polygon_api.quad_z(-sx,sx, -sy, sy, 0.0);
+  }
+private:
+  GameApi::Env &e;
+  GameApi::EveryApi &ev;
+  GameApi::P res;
+};
+
 EXPORT GameApi::P GameApi::PolygonApi::fullscreen_quad(EveryApi &ev)
 {
   //int sx = 800-40; //ev.mainloop_api.get_screen_sx();
   //int sy = 600-40; //ev.mainloop_api.get_screen_sy();
-  int sx = ev.mainloop_api.get_screen_sx();
-  int sy = ev.mainloop_api.get_screen_sy();
-  return quad_z(-sx,sx, -sy, sy, 0.0);
+  return add_polygon2(e, new FullScreenQuad(e,ev),1);
 }
 EXPORT GameApi::ML GameApi::PolygonApi::bg_image(EveryApi &ev, BM bm)
 {
@@ -3398,10 +3480,17 @@ EXPORT GameApi::ML GameApi::PolygonApi::bg_image(EveryApi &ev, BM bm)
   GameApi::MT I3=ev.materials_api.texture(ev,I22,1.0);
   GameApi::ML I4=ev.materials_api.bind(I1,I3);
 #ifdef EMSCRIPTEN
+  if (!is_mobile(ev)) { 
   GameApi::MN I5=ev.move_api.mn_empty();
-  GameApi::MN I6=ev.move_api.scale2(I5,1.5,1.5,1);
+  GameApi::MN I6=ev.move_api.scale2(I5,1.51,1.51,1);
   GameApi::ML I7=ev.move_api.move_ml(ev,I4,I6,1,10.0);
   I4=I7;
+  } else {
+  GameApi::MN I5=ev.move_api.mn_empty();
+  GameApi::MN I6=ev.move_api.scale2(I5,1.51,1.51,1); // 1.08
+  GameApi::ML I7=ev.move_api.move_ml(ev,I4,I6,1,10.0);
+  I4=I7;
+  }
 #endif
   return I4;
 }
@@ -26216,7 +26305,10 @@ public:
   scale_x = float(android_screen_sx)/float(800);
   scale_y = float(android_screen_sy)/float(600);
 #endif
-
+  if (is_mobile(ev)) {
+    scale_x = float(android_screen_sx)/float(800);
+    scale_y = float(android_screen_sy)/float(600);
+  }
     
     MainLoopEnv &ee = e;
     Matrix old_inP = ee.in_P;

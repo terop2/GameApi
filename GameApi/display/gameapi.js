@@ -1,4 +1,6 @@
-
+var agent = navigator.userAgent;
+var mobile = false;
+if (agent.indexOf("Mobile") != -1) mobile = true;
 
 if (!crossOriginIsolated) {
     console.log("NOT CROSSORIGIN ISOLATED => running in lowmem/nothreads mode");
@@ -32,7 +34,8 @@ var data4 = lines2.replace(/\t/g,"");
 var canv = document.getElementById("canvas");
 var hom = document.getElementById("homepage");
 var hom2 = hom.innerHTML;
-const dpr = window.devicePixelRatio || 2;
+var dpr = window.devicePixelRatio || 2;
+if (mobile) dpr = 1;
 window.Module = {
     onStartup : function() { check_em()(); },
     canvas : canv,
@@ -119,8 +122,8 @@ function module_deps() {
 	} catch(e) { console.log(e); }
     var c = document.getElementById("container");
     var el2 = document.getElementById("canvas");
-        const dpr = window.devicePixelRatio || 2;
-	
+        var dpr = window.devicePixelRatio || 2;
+	if (mobile) dpr = 1;
 	c.style.width = (wd)*dpr;
 	c.style.height = (hd)*dpr;
         c.width = (wd)*dpr;
@@ -130,14 +133,14 @@ function module_deps() {
 	
 	try {
 	    Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
-	    Module.ccall('set_deploy_scale_matrix', null, ['number'], [1], {asynd:true});
+	    Module.ccall('set_deploy_scale_matrix', null, ['number'], [1], {async:true});
 	} catch(e) { console.log(e); }
 
     var el = document.getElementById("iframe");
     var el2 = document.getElementById("canvas");
     var c = document.getElementById("container");
 	} else {
-	    setTimeout(function() {module_deps() },100);
+	    setTimeout(function() {module_deps() },1);
 	}
 }
 
@@ -158,7 +161,7 @@ function set_mobile_landscape_mode()
     el2.style.height="300px";
     el2.width="800px";
     el2.height="600px";
-    setTimeout(function() { module_deps() },100);
+    setTimeout(function() { module_deps() },1);
 
 }
 

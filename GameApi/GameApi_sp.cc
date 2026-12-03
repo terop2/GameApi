@@ -264,13 +264,13 @@ public:
     MainLoopEnv ee = e;
     ee.sh_texture = e.sh_texture_2d;
 #ifdef EMSCRIPTEN
-    if (!mobile) {
+       if (!mobile) {
       ee.in_MV = Matrix::Scale(800.0*g_dpr/1200.0,600.0*g_dpr/900.0,1.0);
       ee.env = Matrix::Scale(800.0*g_dpr/1200.0,600.0*g_dpr/900.0,1.0);
-    } else {
+      } else {
       ee.in_MV = Matrix::Scale(330.0*g_dpr/1200.0,247.0*g_dpr/900.0,1.0);
       ee.env = Matrix::Scale(330.0*g_dpr/1200.0,247.0*g_dpr/900.0,1.0);
-    }
+      }
 #else
 #ifdef ANDROID_LANDSCAPE
     ee.in_MV = Matrix::Translate(-600.0,-450.0,0.0)*Matrix::Scale((800)*g_dpr/1200.0,(600.0+600.0/4)*g_dpr/900.0,1.0)*Matrix::ZRotation(1.5708)* Matrix::Translate(600.0,450.0,0.0)*Matrix::Translate(-300.0+100,0.0,0.0)*Matrix::Translate(30.0,-10.0,0.0);

@@ -9,6 +9,9 @@
 #include <iomanip>
 #include <fstream>
 
+bool is_mobile(GameApi::EveryApi &ev);
+
+
 template<class T>
 void ArrayDelete(T *ptr)
 {
@@ -164,13 +167,69 @@ EXPORT GameApi::BM GameApi::BitmapApi::scale_bitmap(EveryApi &ev, BM orig, int s
   return ret;
 }
 extern double g_dpr;
-EXPORT GameApi::BM GameApi::BitmapApi::scale_bitmap_fullscreen(EveryApi &ev, BM orig)
+extern bool g_deploy;
+
+class ScaleBitmapFullScreen : public Bitmap<Color>
 {
+public:
+  ScaleBitmapFullScreen(GameApi::Env &e, GameApi::EveryApi &ev, GameApi::BM orig) : e(e), ev(ev), orig(orig) { }
+  virtual int SizeX() const
+  {
+    BitmapHandle *handle = find_bitmap(e, res);
+    ::Bitmap<Color> *b2 = find_color_bitmap(handle);
+    return b2->SizeX();
+  }
+  virtual int SizeY() const
+  {
+    BitmapHandle *handle = find_bitmap(e, res);
+    ::Bitmap<Color> *b2 = find_color_bitmap(handle);
+    return b2->SizeY();
+  }
+  virtual Color Map(int x, int y) const
+  {
+    BitmapHandle *handle = find_bitmap(e, res);
+    ::Bitmap<Color> *b2 = find_color_bitmap(handle);
+    return b2->Map(x,y);
+  }
+  virtual void Prepare()
+  {
+    BitmapHandle *handle = find_bitmap(e, orig);
+    ::Bitmap<Color> *b2 = find_color_bitmap(handle);
+    b2->Prepare();
+    HeavyPrepare();
+  }
+  virtual void Collect(CollectVisitor &vis)
+  {
+    BitmapHandle *handle = find_bitmap(e, orig);
+    ::Bitmap<Color> *b2 = find_color_bitmap(handle);
+    b2->Collect(vis);
+    vis.register_obj(this);
+  }
+  virtual void HeavyPrepare()
+  {
   int sx = ev.mainloop_api.get_screen_sx();
   int sy = ev.mainloop_api.get_screen_sy();
+  sx /= g_dpr;
+  sy /= g_dpr;
+  if (g_dpr>1.5)
+    {
+      sx*=2.5;
+      sy*=2.5;
+    }
+  std::cout << "g_deploy read" << g_deploy << std::endl;
+  if (g_deploy)
+    {
+      sx*=1.00;
+      sy*=1.00;
+    }
 #ifdef EMSCRIPTEN
-  sx=int(float(sx)*1.5);
-  sy=int(float(sy)*1.5);
+  if (!is_mobile(ev)) {
+  sx=int(float(sx)*1.51);
+  sy=int(float(sy)*1.51);
+  } else {
+    sx=int(float(sx)*1.51); // 1.08
+    sy=int(float(sy)*1.51);
+  }
 #endif
 #ifdef ANDROID_LANDSCAPE
   sy=int(float(sy)*4.5/3.0);
@@ -179,9 +238,23 @@ EXPORT GameApi::BM GameApi::BitmapApi::scale_bitmap_fullscreen(EveryApi &ev, BM 
 #endif
 #ifdef ANDROID_PORTRAIT
 #endif
-  CBM cbm = ev.cont_bitmap_api.from_bitmap(orig, 1.0, 1.0);
-  BM ret = ev.cont_bitmap_api.to_bitmap(cbm, sx,sy /*800,600*/);
-  return ret;
+  GameApi::CBM cbm = ev.cont_bitmap_api.from_bitmap(orig, 1.0, 1.0);
+  res = ev.cont_bitmap_api.to_bitmap(cbm, sx,sy /*800,600*/);
+  }
+  
+private:
+  GameApi::Env &e;
+  GameApi::EveryApi &ev;
+  GameApi::BM orig;
+  GameApi::BM res;
+};
+
+EXPORT GameApi::BM GameApi::BitmapApi::scale_bitmap_fullscreen(EveryApi &ev, BM orig)
+{
+  BitmapColorHandle *handle2 = new BitmapColorHandle;
+  handle2->bm = new ScaleBitmapFullScreen(e,ev,orig);
+  BM bm = add_bitmap(e, handle2);
+  return bm;
 }
 
 EXPORT GameApi::BM GameApi::BitmapApi::array_elem(BMA array, int i)
