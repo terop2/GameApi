@@ -45,6 +45,8 @@ if "%P2%"=="seamless" (
    type "%FTEMP%\_gameapi_builder\gameapi_3.html" >> "%OUTPUT%" 
 )
 cd ..
+move /Y engine\scene.html scene.html
+move /Y engine\scene_screenshot.webp scene_screenshot.webp
 "%OLDDIR%\zip.exe" -r gameapi_deploy.zip *
 :END
 endlocal
