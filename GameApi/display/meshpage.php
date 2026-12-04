@@ -1396,7 +1396,7 @@ On my laptop I get the following benchmarks(this test: <a href="<?php echo $http
 <div id="AI" class="container-lg" style="display:none;">
 <p>
 <p>
-<h1>AI 3D Model Generator -- Create 3D Worlds with Artificial Intelligence</h1>
+<h1>AI 3D World Generator -- Create 3D Worlds with Artificial Intelligence</h1>
 
 
 <h3>This AI model can create "static 3d worlds in web" with OpenGL/WebGL technology</h3> 
@@ -1421,10 +1421,10 @@ Usage instructions:
 <li><b>display.html</b> from the zip file has <b>the script</b> you need to change
 <li>Four alternative ways to display the result in another web page:
 <ol>
-<li>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt; (displays scene in fullscreen) (requires click by the user)
-<li>&lt;iframe src="mywebdir/display.html" width="800" height="600" scrolling="no" style="border:none;"&gt; (embed, no clicks required / android doesn't work right)
-<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"&gt; (displays fullscreen) (requires click by the user) (scene_screenshot.webp can be changed to actual screenshot of the scene) 
-<li>&lt;iframe src="mywebdir/detect.html" width="800" height="600" scrolling="no" style="border:none;"&gt; (desktop displays embedded) (android displays fullscreen but requires click) (scene_screenshot.webp for android can be changed)
+<li><code>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt;</code> (displays scene in fullscreen) (requires click by the user)
+<li><code>&lt;iframe src="mywebdir/display.html" width="800" height="600" scrolling="no" style="border:none;"&gt;</code> (embed, no clicks required / android doesn't work right)
+<li><code>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"&gt;</code> (displays fullscreen) (requires click by the user) (scene_screenshot.webp can be changed to actual screenshot of the scene) 
+<li><code>&lt;iframe src="mywebdir/detect.html" width="800" height="600" scrolling="no" style="border:none;"&gt;</code> (desktop displays embedded) (android displays fullscreen but requires click) (scene_screenshot.webp for android can be changed)
 </ol>
 </ul>
 <p>
@@ -1952,6 +1952,15 @@ window.addEventListener("unhandledrejection", e => {
 
 </body>
 <style>
+
+code {
+    color: #333;
+    background-color: #e0e0e0;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.95em;
+}
 
 [v-cloak] { display:none; }
 .pthreads_div {
