@@ -107,6 +107,7 @@ cp gameapi_example.html build/gameapi_example.html
 cp gameapi.js build/gameapi.js
 cp scene.html build/scene.html
 cp scene_screenshot.webp build/scene_screenshot.webp
+cp detect.html build/detect.html
 (cd build;zip ../gameapi_display.zip *)
 copy_it2 ./gameapi_example.html $1
 copy_it2 ./gameapi.js $1

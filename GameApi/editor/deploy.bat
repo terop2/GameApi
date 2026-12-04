@@ -47,6 +47,7 @@ if "%P2%"=="seamless" (
 cd ..
 move /Y engine\scene.html scene.html
 move /Y engine\scene_screenshot.webp scene_screenshot.webp
+move /Y engine\detect.html detect.html
 "%OLDDIR%\zip.exe" -r gameapi_deploy.zip *
 :END
 endlocal

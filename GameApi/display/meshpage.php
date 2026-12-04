@@ -1419,10 +1419,11 @@ Usage instructions:
 <li><b>prompt</b> a whole 3d scene
 <li><b>unzip AI_engine.zip</b> to new web server directory
 <li><b>display.html</b> from the zip file has <b>the script</b> you need to change
-<li>Two alternative ways to display the result in another web page:
+<li>Three alternative ways to display the result in another web page:
 <ol>
-<li>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt;
-<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (and portrait is not yet ok) (scene_screenshot.webp can be changed to actual screenshot of the scene)
+<li>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt; (displays scene in fullscreen) (requires click by the user)
+<li>&lt;iframe src="mywebdir/display.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (embed, no clicks required / android doesn't work right)
+<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (displays fullscreen) (requires click by the user) (scene_screenshot.webp can be changed to actual screenshot of the scene) 
 </ol>
 </ul>
 <p>

@@ -21,6 +21,7 @@ if [[ $1 ]]; then
     (cd $HOME/.gameapi_builder/deploy/engine; "$ZIP_PATH/mv" gameapi2.js gameapi.js)
     (cd $HOME/.gameapi_builder/deploy; "$ZIP_PATH/mv" engine/scene.html scene.html)
     (cd $HOME/.gameapi_builder/deploy; "$ZIP_PATH/mv" engine/scene_screenshot.webp scene_screenshot.webp)
+    (cd $HOME/.gameapi_builder/deploy; "$ZIP_PATH/mv" endine/detect.html detect.html)
     if [ $? -ne 0 ]; then
 	echo "mv FAIL"
     fi

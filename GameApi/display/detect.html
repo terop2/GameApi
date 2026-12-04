@@ -1,0 +1,32 @@
+<html>
+  <body>
+    <iframe id="display" src="display.html" scrolling="no" style="border-width:0px; border:none; display:none;"></iframe>
+    <iframe id="scene" src="scene.html" scrolling="no" style="border:none; display:none;"></iframe>
+    <script>
+      var rounded_corners_in_android = true;
+      var agent = navigator.userAgent;
+      var mobile = false;
+      if (agent.indexOf("Mobile") != -1) mobile=true;
+      var display = document.getElementById("display");
+      var scene = document.getElementById("scene");
+      var width = window.innerWidth-28;
+      var height = window.innerHeight-28;
+      scene.width=width.toString() + "px";
+      scene.height=height.toString() + "px";
+      display.width=width.toString() + "px";
+      display.height=height.toString() + "px";
+    
+      if (mobile) {
+	  scene.style.display = "block";
+      } else {
+	  display.style.display = "block";
+      }
+      if (rounded_corners_in_android)
+      {
+	  scene.style.borderWidth = "0px";
+	  scene.style.borderRadius = "30px";
+	  scene.style.border ="5px solid black;";
+      }
+    </script>
+  </body>
+</html>
