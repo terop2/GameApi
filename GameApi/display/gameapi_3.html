@@ -11,8 +11,8 @@
 		background-color: #000000;
 		margin:0;
 		padding:0;
-		width: 820px;
-		height: 620px;
+		width: 96vw;
+		height: 95vh;
 	      }
       </style>
 
@@ -23,19 +23,19 @@
     -->
     <script>
       var is_landscape=true;
-      let wd = 800-28;
-      let hd = 600-28;
+      let wd = 800*96/100;
+      let hd = 600*95/100;
       let delta_x=0;
       let delta_y=0;
-      let container_width=800-28;
-      let container_height=600-28;
+      let container_width=800*96/100;
+      let container_height=600*95/100;
       let enable_debug_border=false;
       if (window.self !== window.top)
       { // we're inside iframe, use iframe dimensions
-	  wd = window.innerWidth-28;
-	  hd = window.innerHeight-28;
-	  container_width = window.innerWidth-28;
-	  container_height= window.innerHeight-28;
+	  wd = window.innerWidth*96/100;
+	  hd = window.innerHeight*95/100;
+	  container_width = window.innerWidth*96/100;
+	  container_height= window.innerHeight*95/100;
       }
 
       
@@ -51,10 +51,10 @@ function resize_event2(wd,hd,delta_x,delta_y,container_width,container_height,en
 
 	//if (window.self !== window.top)
       { // we're inside iframe, use iframe dimensions
-	  wd = window.innerWidth-28;
-	  hd = window.innerHeight-28;
-	  container_width = window.innerWidth-28;
-	  container_height= window.innerHeight-28;
+	  wd = window.innerWidth*96/100;
+	  hd = window.innerHeight*95/100;
+	  container_width = window.innerWidth*96/100;
+	  container_height= window.innerHeight*95/100;
       }
 	
           if (Module && g_emscripten_running) {
