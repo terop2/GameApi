@@ -1419,11 +1419,12 @@ Usage instructions:
 <li><b>prompt</b> a whole 3d scene
 <li><b>unzip AI_engine.zip</b> to new web server directory
 <li><b>display.html</b> from the zip file has <b>the script</b> you need to change
-<li>Three alternative ways to display the result in another web page:
+<li>Four alternative ways to display the result in another web page:
 <ol>
 <li>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt; (displays scene in fullscreen) (requires click by the user)
-<li>&lt;iframe src="mywebdir/display.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (embed, no clicks required / android doesn't work right)
-<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (displays fullscreen) (requires click by the user) (scene_screenshot.webp can be changed to actual screenshot of the scene) 
+<li>&lt;iframe src="mywebdir/display.html" width="800" height="600" scrolling="no" style="border:none;"&gt;&lt;</iframe>&gt; (embed, no clicks required / android doesn't work right)
+<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"&gt;&lt;</iframe>&gt; (displays fullscreen) (requires click by the user) (scene_screenshot.webp can be changed to actual screenshot of the scene) 
+<li>&lt;iframe src="mywebdir/detect.html" width="800" height="600" scrolling="no" style="border:none;"&gt;&lt;</iframe>&gt; (desktop displays embedded) (android displays fullscreen but requires click) (scene_screenshot.webp for android can be changed)
 </ol>
 </ul>
 <p>
