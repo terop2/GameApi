@@ -1046,7 +1046,7 @@ list_end();
 <li><b>run_window->html_run->save_deploy</b> display menu
 <li>unzip zip file to new web server directory
 <li>display.html has the script and can be changed there
-<li>put <div><code style="border: 1px solid black; background-color: #ddd; padding: 5px; color: #000;">&lt;iframe src="mywebdir/display.html" scrolling="no" width="830" height="630"/&gt;</code></div> tag pointing to display.html to web page of your choice
+<li>put <div><code style="border: 1px solid black; background-color: #ddd; padding: 5px; color: #000;">&lt;iframe src="mywebdir/display.html" scrolling="no" style="border:none;" width="830" height="630"/&gt;</code></div> tag pointing to display.html to web page of your choice
 <li>enjoy 3d graphics with artificial intelligence and web browser
 </ol>
 
@@ -1415,10 +1415,15 @@ On my laptop I get the following benchmarks(this test: <a href="<?php echo $http
 <p>
 Usage instructions:
 <ul>
+<li><b>claude context file</b> and <b>base example file</b> and <b>github repo link</b> and <b>more_stable branch</b> should be passed to claude before prompting
+<li><b>prompt</b> a whole 3d scene
 <li><b>unzip AI_engine.zip</b> to new web server directory
 <li><b>display.html</b> from the zip file has <b>the script</b> you need to change
-<li><b>claude context file</b> and <b>base example file</b> and <b>github repo link</b> and <b>more_stable branch</b> should be passed to claude before prompting
-<li>use &lt;iframe src="mywebdir/display.html" width="830" height="630" scrolling="no"&gt; to display the result in another web page.
+<li>Two alternative ways to display the result in another web page:
+<ol>
+<li>&lt;a href="mywebdir/display.html" target="_blank"&gt;LINK&lt;/a&gt;
+<li>&lt;iframe src="mywebdir/scene.html" width="800" height="600" scrolling="no" style="border:none;"/&gt; (and portrait is not yet ok) (scene_screenshot.webp can be changed to actual screenshot of the scene)
+</ol>
 </ul>
 <p>
 Other instructions/claude/<b>sonnet5.5</b> probably needs to know this info:
