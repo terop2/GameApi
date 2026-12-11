@@ -2,8 +2,8 @@
 require_once("user.php");
 
 $file_id = $_GET["file_id"];
+$id = $_GET["user_id"];
 
-$id = get_stored_user_id();
 $lines = user_file_lines($id);
 
 foreach($lines as $line)
