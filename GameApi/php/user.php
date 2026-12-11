@@ -1113,3 +1113,104 @@ function visit_counter_get( $label )
    fclose($fp);
    return $num; 
 }
+
+function get_user_id()
+{
+   $userid = bin2hex(random_bytes(16));
+   return $userid;
+}
+function store_user_id($id)
+{
+	session_start();
+	$_SESSION['user_id'] = $id;
+}
+function get_stored_user_id()
+{
+   session_start();
+   if (isset($_SESSION['user_id'])) {
+      return $_SESSION['user_id'];
+   } else {
+     $id = get_user_id();
+     store_user_id($id);
+     return $id;
+   }
+}
+function get_user_file($id,$label)
+{
+   $filename = user_file_path() . "user_data/user_id/user_" . $id . "_file_" . $label . ".txt";
+   $data = file_get_contents( $filename );
+   return $data;
+}
+function put_user_file($id,$data,$label)
+{
+   $filename = user_file_path() . "user_data/user_id/user_" . $id . "_file_" . $label . ".txt";
+   file_put_contents( $filename, $data );
+}
+function append_user_file($id,$name,$contents)
+{
+  $file_id = unique_line_id();
+  $data = get_user_file($id,"name");
+  if ($data != "") {
+    $data = $data . "\n" . $file_id . " " . $name;
+    } else {
+    $data = $file_id . " " . $name;
+    }
+  put_user_file($id,$data,"name");
+
+  put_user_file($id,$contents,$file_id);
+}
+function user_file_lines($id)
+{
+   $data = get_user_file($id,"name");
+   $lines = explode("\n",$data);
+   return $lines;
+}
+function unique_line_id()
+{
+   return "line" . uniqid();
+}
+function line_file_id($line)
+{
+  $arr = explode(" ",$line);
+  return $arr[0];
+}
+function line_name($line)
+{
+  $arr = explode(" ",$line);
+  array_shift($arr);
+  $name = implode(" ",$arr);
+  return $name;
+}
+function check_if_exists($id,$name)
+{
+	$lines = user_file_lines($id);
+	foreach($lines as $line)
+	{
+	   $n = line_name($line);
+	   if ($name == $n) return true;
+	}
+	return false;
+}
+function user_file_list($id)
+{
+	$lines = user_file_lines($id);
+	$lines = array_reverse($lines);
+	$i = 0;
+	foreach($lines as $line) {
+	  echo "<a href=\"#\" onclick=\"user_file_list_click('" . line_file_id($line) . "'); return false;\">" . line_name($line) . "</a>";
+	  $i = $i + 1;
+	}
+}
+function user_file_path()
+{
+   if (file_exists("./AI_submit.php"))
+   { return "./"; }
+   return "../";
+}
+function user_file_store_script($id, $name, $script)
+{
+  if (check_if_exists($id,$name)) {
+  } else {
+    append_user_file($id,$name,$script);
+    }
+}

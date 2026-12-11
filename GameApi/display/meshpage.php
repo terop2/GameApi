@@ -1454,6 +1454,10 @@ Advanced usage/web server config:
 <li><b>brotli</b> compression will speed up load time
 </ul>
 
+<a href="https://starredproducts.com" target="_blank" crossorigin>
+  <img src="badge.svg" alt="Starred on StarredProducts" crossorigin/>
+</a>
+
 </div> <!-- id=AI -->
 <div id="tool" class="container-lg" style="display:none;">
 
