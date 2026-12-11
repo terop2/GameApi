@@ -37,6 +37,7 @@ copy_it AI_submit.php
 copy_it AI_display.php
 copy_it AI_filelist.php
 copy_it AI_userlist.php
+copy_it AI_store.php
 copy_it mesh_css.css
 copy_it .htaccess
 #copy_it error.php

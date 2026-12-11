@@ -41,16 +41,10 @@ body {
 <body>
 <script>
 var user_id = localStorage.getItem("user_id");
-console.log(user_id);
-console.log("Type:", typeof user_id);
-console.log("Is null:", user_id === null);
-console.log("Condition:", typeof user_id === 'undefined' || user_id === null);
 if (typeof user_id==='undefined' || user_id===null || user_id=="null")
 {
-  console.log("NULL");
   user_id = "<?php require_once('user.php'); echo get_stored_user_id(); ?>";
 }
-console.log(user_id);
 localStorage.setItem("user_id",user_id);
 </script>
 <div class="container">
@@ -97,6 +91,12 @@ window.user_file_list_click = async function(file_id)
    var s = document.getElementById("script");
    s.value=rest.replace(/@/g,"\n").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,"");
 }
+
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) {
+        location.reload();
+    }
+});
 
 </script>
 
