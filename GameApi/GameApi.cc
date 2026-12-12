@@ -16028,7 +16028,7 @@ GameApi::US GameApi::UberShaderApi::f_fade(US us)
 //{
   
 //}
-GameApi::US GameApi::UberShaderApi::f_gltf(US us, bool tex0, bool tex1, bool tex2, bool tex3, bool tex4, bool tex5, bool tex6, bool tex7, bool spec,bool unlit, std::string cache_id, bool emissive)
+GameApi::US GameApi::UberShaderApi::f_gltf(US us, bool tex0, bool tex1, bool tex2, bool tex3, bool tex4, bool tex5, bool tex6, bool tex7, bool spec,bool unlit, std::string cache_id, bool emissive, bool color_enabled)
 {
   //std::cout << "emissive:" << emissive << std::endl;
   
@@ -16046,6 +16046,7 @@ GameApi::US GameApi::UberShaderApi::f_gltf(US us, bool tex0, bool tex1, bool tex
   if (tex7) s+=" GLTF_TEX7";
   if (spec) s+=" SPEC";
   if (unlit) s+=" UNLIT";
+  if (color_enabled) s+=" COLOR_ENABLED";
   if (!emissive) s+=" RAYGUN_DISABLE";
   //std::cout << "f_gltf:" << s << std::endl;
   return add_uber(e, new F_ShaderCallFunctionWithCacheId("gltf", next,"EX_POSITION EX_NORMAL EX_COLOR EX_TEXCOORD COLOR_MIX GLTF" + s,cache_id));

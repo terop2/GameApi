@@ -3191,9 +3191,10 @@ s+= " perceptualRoughness = 1.0-baseColor.a*u_GlossiFactor;\n"
     "#ifdef SPEC\n"
     "baseColor.rgb *= u_SpecFactor.rgb;\n"
     "#endif\n"
-    
+    "#ifdef COLOR_ENABLED\n"
     "#ifndef SPEC\n"
     "  baseColor *= getVertexColor();\n" // COZYDAY NOT
+    "#endif\n"
     "#endif\n"
 "#ifndef SPEC\n"
 "  diffuseColor = baseColor.rgb * (vec3(1.0)-f0) * (1.0-metallic);\n"
@@ -5606,8 +5607,10 @@ s+=        "mrSample2.r *= u_DiffFactor.r;\n"
     "baseColor.rgb *= u_SpecFactor.rgb;\n"
     "#endif\n"
   
+    "#ifdef COLOR_ENABLED\n"
     "#ifndef SPEC\n"    
   "  baseColor *= getVertexColor();\n" // COZYDAY NOT
+    "#endif\n"
     "#endif\n"
 "#ifndef SPEC\n"
 "  diffuseColor = baseColor.rgb * (vec3(1.0)-f0) * (1.0-metallic);\n"
