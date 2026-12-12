@@ -4183,7 +4183,9 @@ void *thread_func(void *data)
       //g_lock1 = true;
       //std::cout << "Lock1 wait end" << std::endl;
       // set data
+      pthread_mutex_lock(ti->ti_mutex);
       ti_global = ti;
+      pthread_mutex_unlock(ti->ti_mutex);
       if (i==s-1) thread_counter++;
       //std::cout << "lock 3 release" << std::endl;
       pthread_mutex_lock(ti->gmutex);

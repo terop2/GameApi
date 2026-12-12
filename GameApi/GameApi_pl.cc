@@ -6515,6 +6515,7 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
   pthread_mutex_t *mutex3 = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
   pthread_mutex_t *gmutex = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
   pthread_mutex_t *gmutex2 = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
+  pthread_mutex_t *ti_global_mutex = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
   pthread_cond_t *g_cond = new pthread_cond_t(PTHREAD_COND_INITIALIZER);
   pthread_cond_t *g_cond2 = new pthread_cond_t(PTHREAD_COND_INITIALIZER);
   thread_counter = 0;
@@ -6529,7 +6530,7 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
       int  end_range = (i+1)*delta_s;
       if (end_range>s) { end_range = s; } 
       if (i==num_threads-1) {end_range = s; }
-      vec.push_back(prep.push_thread2(start_range, end_range,arr2, mutex1, mutex2,mutex3,gmutex,gmutex2,g_cond,g_cond2));
+      vec.push_back(prep.push_thread2(start_range, end_range,arr2, mutex1, mutex2,mutex3,gmutex,gmutex2,g_cond,g_cond2,ti_global_mutex));
     }
   int progress = 0;
   //InstallProgress(999,"gpu mem",15);
@@ -6563,6 +6564,7 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
     progress++;
 
     // now ti_global is available
+    pthread_mutex_lock(ti_global_mutex);
     ThreadInfo volatile *ti_global2 = ti_global;
     if (ti_global2) {
       //std::cout << "transfer" << std::endl;
@@ -6571,6 +6573,7 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
       ti_global2->prep->transfer_to_gpu_mem(ti_global2->set, *ti_global2->r, *g, 0, 2, std::max(ti_global2->ct2_offsets.poly_count-1,0), std::max(ti_global2->ct2_offsets.poly_count-1,0) + (ti_global2->ct2_offsets.poly_count?ti_global2->ct2_counts.poly_count:ti_global2->ct2_counts.poly_count-1));
     }
     ti_global = 0;
+    pthread_mutex_unlock(ti_global_mutex);
     //std::cout << "lock 2 release" << std::endl;
     pthread_mutex_lock(gmutex2);
     g_lock2 = false;
@@ -6980,6 +6983,7 @@ EXPORT GameApi::VA GameApi::PolygonApi::create_vertex_array(GameApi::P p, bool k
     pthread_mutex_t *mutex3 = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
        pthread_mutex_t *gmutex = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
        pthread_mutex_t *gmutex2 = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
+       pthread_mutex_t *ti_global_mutex = new pthread_mutex_t(PTHREAD_MUTEX_INITIALIZER);
        pthread_cond_t *g_cond = new pthread_cond_t(PTHREAD_COND_INITIALIZER);
        pthread_cond_t *g_cond2 = new pthread_cond_t(PTHREAD_COND_INITIALIZER);
 
@@ -6997,7 +7001,7 @@ EXPORT GameApi::VA GameApi::PolygonApi::create_vertex_array(GameApi::P p, bool k
        if (end_range>s) { end_range = s; }
        //std::cout << "THREAD#" << i << "::Range=(" << start_range << ".." << end_range << ")" << std::endl;
        if (i==num_threads-1) {end_range = s; }
-       vec.push_back(prep.push_thread2(start_range, end_range,arr2, mutex1, mutex2,mutex3,gmutex,gmutex2,g_cond,g_cond2));
+       vec.push_back(prep.push_thread2(start_range, end_range,arr2, mutex1, mutex2,mutex3,gmutex,gmutex2,g_cond,g_cond2,ti_global_mutex));
       }
     int progress = 0;
     //InstallProgress(1,"send to gpu mem",10);
@@ -7014,16 +7018,17 @@ EXPORT GameApi::VA GameApi::PolygonApi::create_vertex_array(GameApi::P p, bool k
        ///     emscripten_sleep(100);
 #endif
       }
+      g_lock3 = true;
       pthread_mutex_unlock(gmutex);
 #endif
       // g_lock3.wait(); // wait is available in c++20 only
-      g_lock3 = true;
       //std::cout << "wait 3 end" << std::endl;
       //pthread_mutex_lock(mutex3); // WAIT FOR mutex3 to open.
       progress++;
       //ProgressBar(1,progress*10/num_threads,10,"send to gpu mem");
       
       // now ti_global is available
+      pthread_mutex_lock(ti_global_mutex);
       ThreadInfo volatile *ti_global2 = ti_global;
       GPULine *line=0;
       if (ti_global2 && !error) {
@@ -7040,9 +7045,10 @@ EXPORT GameApi::VA GameApi::PolygonApi::create_vertex_array(GameApi::P p, bool k
 	ti_global2->prep->transfer_to_gpu_mem(ti_global2->set, *ti_global2->r, *line, 0, 2, std::max(ti_global2->ct2_offsets.poly_count-1,0), std::max(ti_global2->ct2_offsets.poly_count-1,0) + (ti_global2->ct2_offsets.poly_count?ti_global2->ct2_counts.poly_count:ti_global2->ct2_counts.poly_count-1));
       }
       ti_global = 0;
+      pthread_mutex_unlock(ti_global_mutex);
       //std::cout << "rel 2" << std::endl;
-      g_lock2 = false;
       pthread_mutex_lock(gmutex2);
+      g_lock2 = false;
       pthread_cond_signal(g_cond2);
       pthread_mutex_unlock(gmutex2);
       //pthread_mutex_unlock(mutex2); // release other process
