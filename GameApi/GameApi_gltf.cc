@@ -5399,7 +5399,9 @@ public:
   
   virtual bool has_skeleton() const
   {
-    return joints_bv_done && joints_done && joints_buf_done && weights_bv_done && weights_done && weights_buf_done;
+    if (interface->animations_size()>0)
+      return joints_bv_done && joints_done && joints_buf_done && weights_bv_done && weights_done && weights_buf_done;
+    else return false;
   }
   virtual VEC4 Joints(int face, int point) const
   {
