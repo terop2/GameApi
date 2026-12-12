@@ -5349,12 +5349,12 @@ public:
   virtual float Attrib(int face, int point, int id) const { return 0.0; }
   virtual int AttribI(int face, int point, int id) const { return 0; }
   bool has_color() const {
-    //return true;
-    
+    return true;
+    /*
     const tinygltf::Mesh &m = interface->get_mesh(mesh_index);
     tinygltf::Primitive prim = m.primitives[prim_index];
     return prim.attributes.find("COLOR_0") != prim.attributes.end();
-    
+    */
     //std::cout << "has_color:" << color_bv_done << " " << color_done << " " << color_buf_done << std::endl;
       /*return color_bv_done && color_done && color_buf_done;*/ }
   virtual unsigned int Color(int face, int point) const {
