@@ -4330,7 +4330,7 @@ void FaceCollectionVertexArray2::copy(int start_range, int end_range, std::vecto
 	    //std::cout << "FP!"  << i << std::endl;
 	    p[j] = coll.FacePoint(i,j);
 	    //std::cout << "EFP!" << i << std::endl;
-	    p2[j] = coll.EndFacePoint(i,j);
+	    //p2[j] = coll.EndFacePoint(i,j); // commented, very rare.
 	    //std::cout << "PN!" << i << std::endl;
 	    if (!g_use_vertices_only) {
 	    if (has_normal2)
@@ -4371,7 +4371,7 @@ void FaceCollectionVertexArray2::copy(int start_range, int end_range, std::vecto
 	//std::cout << "push_p!" << i << std::endl;
 	s.push_poly(0, w, &p[0]);
 	//  std::cout << "push_p2!" << i << std::endl;
-	s.push_poly2(0, w, &p2[0]);
+	//s.push_poly2(0, w, &p2[0]); // commented since very rare
 	//  std::cout << "push_n!" << i << std::endl
 	if (!g_use_vertices_only) {
 	if (has_normal2)
