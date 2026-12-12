@@ -348,12 +348,14 @@ std::vector<GameApiItem*> linesapi_functions()
 #endif
 #ifndef STABLE
 #if (ALL==1)||(MESHANIM==1)
+#if 0
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::meshanim,
 			 "ma_p",
 			 { "vec", "start_time", "end_time"},
 			 { "[P]", "float", "float" },
 			 { "", "0.0", "10.0" },
 			 "MA", "polygon_api", "meshanim"));
+#endif
 #endif
 #if (ALL==1)||(MESHANIM_MESH==1)
   vec.push_back(ApiItemF(&GameApi::EveryApi::polygon_api, &GameApi::PolygonApi::meshanim_mesh,

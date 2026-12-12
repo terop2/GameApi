@@ -6428,7 +6428,7 @@ void ProgressBar(int num, int val, int max, std::string label);
 
 #ifdef THREADS
 extern ThreadInfo volatile *ti_global;
-pthread_cond_t *g_cond;
+//pthread_cond_t *g_cond;
 #endif
 //extern volatile int thread_counter;
 extern std::atomic<int> thread_counter;
@@ -6554,8 +6554,8 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
 	 
       
     }
-    pthread_mutex_unlock(gmutex);
 #endif
+    pthread_mutex_unlock(gmutex);
     //g_lock3.wait(false); // wait is available only in c++20
     g_lock3 = true;
     //std::cout << "Lock3 wait end" << std::endl;
@@ -6572,8 +6572,10 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
     }
     ti_global = 0;
     //std::cout << "lock 2 release" << std::endl;
+    pthread_mutex_lock(gmutex2);
     g_lock2 = false;
     pthread_cond_signal(g_cond2);
+    pthread_mutex_unlock(gmutex2);
     //pthread_mutex_unlock(mutex2); // release other process
     if (thread_counter==num_threads) break;
   }
