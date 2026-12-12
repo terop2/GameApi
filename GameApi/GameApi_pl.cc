@@ -6555,9 +6555,9 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
       
     }
 #endif
+    g_lock3 = true;
     pthread_mutex_unlock(gmutex);
     //g_lock3.wait(false); // wait is available only in c++20
-    g_lock3 = true;
     //std::cout << "Lock3 wait end" << std::endl;
     //pthread_mutex_lock(mutex3); // WAIT FOR mutex3 to open.
     progress++;

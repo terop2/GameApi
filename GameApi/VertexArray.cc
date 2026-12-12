@@ -4199,9 +4199,9 @@ void *thread_func(void *data)
 	{
 	  pthread_cond_wait(ti->g_cond2,ti->gmutex2);
 	}
+      g_lock2 = true;
       pthread_mutex_unlock(ti->gmutex2);
       //g_lock2.wait(false);
-      g_lock2 = true;
       //std::cout << "lock 2 wait end" << std::endl;
       //std::cout << "wait 2 end" << std::endl;
       //std::cout << "Lock2 wait end" << std::endl;
