@@ -78,14 +78,10 @@ function replaceNewlines()
 }
 window.user_file_list_click = async function(file_id)
 {
-   console.log(file_id);
    let response = await fetch("AI_filelist.php?file_id=" + file_id.trim()+"&user_id=" + user_id);
-   console.log(response);
    let result = await response.text();
-   console.log(result);
    let name = result.split("\n")[0];
    let rest = result.split("\n").slice(1).join("\n");
-   console.log(name);
    var n = document.getElementById("name");
    n.value=name;
    var s = document.getElementById("script");

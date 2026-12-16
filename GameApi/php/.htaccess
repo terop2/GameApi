@@ -48,7 +48,7 @@ RewriteEngine On
 #RewriteCond %{HTTP:X-Forwarded-Proto} !https
 #RewriteCond %{HTTPS} off
 #RewriteRule ^(.*)$ http://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-RewriteRule ^$ business_closed.html [L]
+RewriteRule ^$ meshpage_4 [L]
 RewriteRule ^engine-3d-with-AI.php$ meshpage_4
 RewriteRule ^builder-tool-download.php$ meshpage_5
 RewriteRule ^faq.php$ meshpage_6

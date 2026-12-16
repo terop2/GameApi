@@ -1181,6 +1181,17 @@ function line_name($line)
   $name = implode(" ",$arr);
   return $name;
 }
+function get_existing_file_id($id,$name)
+{
+	$lines = user_file_lines($id);
+	foreach($lines as $line)
+	{
+	   $n = line_name($line);
+	   if ($name == $n) return line_file_id($line);
+	}
+	return "@";
+
+}
 function check_if_exists($id,$name)
 {
 	$lines = user_file_lines($id);
@@ -1209,7 +1220,13 @@ function user_file_path()
 }
 function user_file_store_script($id, $name, $script)
 {
+  var_dump("TEST");
   if (check_if_exists($id,$name)) {
+   $file_id = get_existing_file_id($id,$name);
+   if ($file_id != "@")
+   {
+      put_user_file($id,$script,$file_id);
+   }
   } else {
     append_user_file($id,$name,$script);
     }

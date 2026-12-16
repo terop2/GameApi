@@ -1,3 +1,4 @@
+<?php
 require_once("user.php");
 $script = $_POST["script"];
 $name = $_POST["name"];
