@@ -699,8 +699,8 @@ echo "   border-radius: 10px;\n";
 echo "   border-style: solid;\n";
 echo "   border-width: 2px;\n";
 echo "}\n";
-echo "@font-face { font-display: swap; font-family: \"custom\"; src: url(\"cafe.ttf\"); }\n";
-echo ".customfont { font-family: custom; }\n";
+//echo "@font-face { font-display: swap; font-family: \"custom\"; src: url(\"cafe.ttf\"); }\n";
+//echo ".customfont { font-family: custom; }\n";
 echo ".bl_row {\n";
 echo "    border-radius: 50px;\n";
 echo "}\n";
@@ -2027,7 +2027,7 @@ code {
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  //font-family: Arial, Helvetica, sans-serif;
 }
 
 .topnav {
@@ -4381,8 +4381,8 @@ get_cookie_status();
   text-decoration: none !important;
 }
 .hover-red:hover {
-  background-color: red !important;
-  color: white !important; /* optional: makes text visible on red */
+  background-color: var(--bs-primary) !important;
+  color: var(--bs-secondary) !important; /* optional: makes text visible on red */
 }
 .scaled-img {
   max-width: 100%;    /* responsive width */

@@ -730,7 +730,7 @@ function page_header( $pos )
 }
 function page_title( $str, $desc )
 {
-echo '<div style="font-family: \'calibri\', sans-serif" class="page_title">';
+echo '<div class="page_title">';
 echo '<div rel="title" class="title"><h1>' . $str;
 if ($_SERVER["HTTP_HOST"]=="localhost") {
   echo "(localhost)";
@@ -738,7 +738,7 @@ if ($_SERVER["HTTP_HOST"]=="localhost") {
 echo '</h1></div>';
 echo '</div>';
 if ($desc!="") {
-echo '<div style="font-family: \'calibri\', sans-serif" rel="description" class="desc">' . $desc . '</div>';
+echo '<div rel="description" class="desc">' . $desc . '</div>';
 }
 //echo "<div class=\"page_content\">";
 
@@ -784,7 +784,7 @@ echo "<div class=\"d-flex\">";
    echo "<p>";
    echo "<div style=\"position: relative;\">";
    echo "<div style=\"width: 100%; float:left;\">";
-   echo "<div style=\"font-family: 'calibri', sans-serif\"><strong>3d engine &copy; 2013-2026 Tero Pulkkinen, All rights reserved.<br>";
+   echo "<div><strong>3d engine &copy; 2013-2026 Tero Pulkkinen, All rights reserved.<br>";
    echo "Licensed under LGPL/GPL license. See source code at <a href=\"https://github.com/terop2/GameApi\">https://github.com/terop2/GameApi</a>.<br>";
 
 if ($sitename==="meshpage.org") {
