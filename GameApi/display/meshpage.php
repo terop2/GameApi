@@ -545,18 +545,18 @@ $display_labels[$ii] = $label;
    echo "</div>";
    $ump = create_id2("terop",$ii);
 
-   echo "<div class=\"zipbutton d-flex align-items-right hover-red justify-content-end m-1\">";
-   echo "<div class=\"ziphoriz justify-content-end d-flex align-items-right gap-2 hover-red\">";
-   echo "<button id=\"copybutton$ii\" class=\"btn btn-secondary btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"button\" onclick=\"show_copy($ii,'$ump')\" onfocus=\"g_focus3=true;\" onblur=\"g_focus3=false;\">&copy;</button>";
+   echo "<div class=\"zipbutton\">";
+   echo "<div class=\"ziphoriz justify-content-evenly d-flex align-items-stretch\" style=\"margin: 1px;\">";
+   echo "<button id=\"copybutton$ii\" class=\"btn btn-secondary btn-sm btn-light py-1 px-1 rounded-0 fw-bold flex-grow-1\" type=\"button\" onclick=\"show_copy($ii,'$ump')\" onfocus=\"g_focus3=true;\" onblur=\"g_focus3=false;\">&copy;</button>";
  //  echo "<script>";
 //echo "</script>";
-echo "<button class=\"btn btn-success btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"button\" onclick=\"show_script($ii,'$ump')\" onfocus=\"g_focus2=true;\" onblur=\"g_focus2=false;\" >Script</button>";
-   echo "<form id=\"form" . $ii . "\" method=\"GET\" action=\"/item_to_zip_result.php\">";
+echo "<button class=\"btn btn-success btn-sm btn-light py-1 px-1 rounded-0 fw-bold flex-grow-1\" type=\"button\" onclick=\"show_script($ii,'$ump')\" onfocus=\"g_focus2=true;\" onblur=\"g_focus2=false;\" >Script</button>";
+   echo "<form class=\"d-flex flex-grow-1\" id=\"form" . $ii . "\" method=\"GET\" action=\"/item_to_zip_result.php\">";
    echo "<input type=\"hidden\" name=\"itemnum\" value=\"" . $ii . "\">";
    echo "<input type=\"hidden\" name=\"itemid\" value=\"" . $id . "\">";
-   echo "<input class=\"btn btn-success btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"submit\" value=\"Zip\" onfocus=\"g_focus=true;\" onblur=\"g_focus=false;\">";
+   echo "<input class=\"btn btn-success btn-sm btn-light py-1 px-1 rounded-0 fw-bold flex-grow-1\" type=\"submit\" value=\"Zip\" onfocus=\"g_focus=true;\" onblur=\"g_focus=false;\">";
    echo "</form>";
-echo "<button class=\"btn btn-danger btn-sm btn-light py-1 px-1 hover-red rounded-0\" id=\"apkbutton$ii\" type=\"button\" onclick=\"show_apk($ii,'$ump')\" onfocus=\"g_focus4=true;\" onblur=\"g_focus4=false;\">Apk</button>";
+echo "<button class=\"btn btn-danger btn-sm btn-light py-1 px-1 rounded-0 fw-bold flex-grow-1\" id=\"apkbutton$ii\" type=\"button\" onclick=\"show_apk($ii,'$ump')\" onfocus=\"g_focus4=true;\" onblur=\"g_focus4=false;\">Apk</button>";
  
 
    echo "</div>";
