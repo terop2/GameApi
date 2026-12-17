@@ -265,7 +265,7 @@ $highmem = js_highmem();
 <!-- new navbar -->
 <div id="navbar1" style="display:none">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-body-tertiary" data-bs-theme="dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary" data-bs-theme="dark" id="navbar">
   <div class="container-fluid">
 
     <button class="navbar-toggler" type="button"
@@ -595,7 +595,7 @@ echo "<button class=\"btn btn-danger btn-sm btn-light py-1 px-1 hover-red rounde
 
    echo "</div>";
 
-   echo "<div style=\"font-family: 'calibri', sans-serif; font-size: 150%;\" align=\"left\">";
+   echo "<div  align=\"left\">";
    echo "<p>";
    echo "<div style=\"float:left; overflow: hidden; height: 1px; width:15px\"></div>";
    if ($startpos!="")
@@ -721,7 +721,7 @@ echo "<div class=\"flex-container d-flex flex-row  align-items-stretch\">";
 echo "<div class=\"flex-item col-12 col-sm-12 col-md-12 col-lg-3 p-3 m-0 w-18 h-18 text-center\">\n";
 echo "<div class=\"highlight child-div top-0 start-0 w-100 h-100\" style=\"border-style: solid; border-width: 2px; border-color: black;\">\n";
 
-   echo "<div style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; font-size: 150%; height: 60px; font-family: 'calibri', sans-serif; line-height: 0.95;\" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: left;\"><b><a href=\"https://www.pelock.com\">PELock Software Protection</a></b></div></div></div></div>";
+   echo "<div style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; font-size: 150%; height: 60px;  line-height: 0.95;\" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: left;\"><b><a href=\"https://www.pelock.com\">PELock Software Protection</a></b></div></div></div></div>";
    echo "<div class=\"\">";
    echo "<div class=\"image\">";
 
@@ -733,7 +733,7 @@ echo "</div></div></div></div>";
 
 echo "<div class=\"flex-item col-12 col-sm-12 col-md-12 col-lg-3 p-3 m-0 w-18 h-18 text-center\">\n";
 echo "<div class=\"highlight child-div top-0 start-0 w-100 h-100\" style=\"border-style: solid; border-width: 2px; border-color: black;\"><div class=\"bl_item customfont content m-4 position-relative\">";
-   echo "<div style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; font-size: 150%; height: 100px; font-family: 'calibri', sans-serif; line-height: 0.95;\" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: left;\"><b>Want your link here?</b></div></div></div></div>";
+   echo "<div style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; font-size: 150%; height: 100px;  line-height: 0.95;\" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: left;\"><b>Want your link here?</b></div></div></div></div>";
    echo "<div class=\"object-fit-cover\">";
    //echo "<div class=\"image\">";
 echo "(if you want your logo and url to this page, send email to terop@kotiposti.net)\n";
@@ -775,9 +775,17 @@ echo "var dark_state = dark_str === 'true';";
 echo "if (dark_state==false || dark_exists==false) {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
 echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"light\");";
+echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"light\");";
+echo "document.getElementById(\"navbar\").classList.remove(\"navbar-dark\");";
+echo "document.getElementById(\"navbar\").classList.add(\"navbar-light\");";
+
 echo "} else {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
 echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"dark\");";
+echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"dark\");";
+echo "document.getElementById(\"navbar\").classList.remove(\"navbar-light\");";
+echo "document.getElementById(\"navbar\").classList.add(\"navbar-dark\");";
+
 echo "}";
 echo "var btn = document.getElementById(\"toggle_dark\");";
 echo "var btn_div = document.getElementById(\"dark_div\");";
