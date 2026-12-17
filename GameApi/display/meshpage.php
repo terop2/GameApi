@@ -774,8 +774,10 @@ echo "var dark_exists = dark_str !== null;";
 echo "var dark_state = dark_str === 'true';";
 echo "if (dark_state==false || dark_exists==false) {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
+echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"light\");";
 echo "} else {";
-echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_slate.min.css\";";
+echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
+echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"dark\");";
 echo "}";
 echo "var btn = document.getElementById(\"toggle_dark\");";
 echo "var btn_div = document.getElementById(\"dark_div\");";
@@ -1979,9 +1981,8 @@ window.addEventListener("unhandledrejection", e => {
 <style>
 
 .navbar .nav-item:hover .nav-link {
-    background-color: var(--bs-secondary);
-    color: var(--bs-btn-color);
-    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-emphasis-color);
+   color: var(--bs-secondary-bg);
 }
 
 code {
