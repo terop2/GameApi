@@ -118,7 +118,6 @@ if ("$machine"=="terop-pc2") {
 <head>
 <title>AI 3D Engine - Create 3D Worlds with Claude AI</title>
 <link rel="stylesheet" id="bootstrap-css" href="" media="print" onload="this.media='all'" crossorigin="anonymous">
-<link rel="stylesheet" href="bootstrap_yeti.min.css">
 
 <?php
 $page = $_GET["p"];
@@ -266,40 +265,40 @@ $highmem = js_highmem();
 <!-- new navbar -->
 <div id="navbar1" style="display:none">
 
-<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary" data-bs-theme="light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-body-tertiary" data-bs-theme="dark">
   <div class="container-fluid">
 
     <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#navbar_id"
-            aria-controls="navbar_id"
+            data-bs-target="#navbar-id"
+            aria-controls="navbar-id"
             aria-expanded="false"
             aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
 
-<div class="topnav collapse navbar-collapse" id="navbar_id">
-  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-  <li class="nav-item mx-2">
-  <a class="nav-link active" href="#" id="menu_main"><?php echo "$sitename"; ?></a>
+<div class="collapse navbar-collapse" id="navbar-id">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">  
+   <li class="nav-item">
+  <a class="nav-link" href="#" id="menu_main"><?php echo "$sitename"; ?></a>
   </li>
   <li class="nav-item">
-  <a class="nav-link" href="#" id="menu_AI">AI</a>
+  <a class="nav-link text-decoration-none" href="#" id="menu_AI">AI</a>
   </li>
   <li class="nav-item">
-  <a class="nav-link" href="#" id="menu_tool">tool download</a>
+  <a class="nav-link text-decoration-none" href="#" id="menu_tool">tool download</a>
   </li>
   <li class="nav-item">
-  <a class="nav-link" href="#" id="menu_faq">faq</a>
+  <a class="nav-link text-decoration-none" href="#" id="menu_faq">faq</a>
   </li>
   <li class="nav-item">
-  <a class="nav-link" href="#" id="menu_tutorial">docs</a>
+  <a class="nav-link text-decoration-none" href="#" id="menu_tutorial">docs</a>
   </li>
   <li class="nav-item">
-  <a class="nav-link" href="#" id="menu_about">about</a>
+  <a class="nav-link text-decoration-none" href="#" id="menu_about">about</a>
   </li>
-</ul>
+  </ul>
 </div>
 
 </div>
@@ -1979,6 +1978,12 @@ window.addEventListener("unhandledrejection", e => {
 </body>
 <style>
 
+.navbar .nav-item:hover .nav-link {
+    background-color: var(--bs-secondary);
+    color: var(--bs-btn-color);
+    border-radius: var(--bs-border-radius);
+}
+
 code {
     color: #333;
     background-color: #e0e0e0;
@@ -2478,8 +2483,8 @@ window.clearActive = function()
     //console.log("clearActive");
     for (let i=0;i<elementNames.length;i++)
     {
-	var e = document.getElementById(elementNames[i]);
-        e.className="";
+	//var e = document.getElementById(elementNames[i]);
+        //e.className="";
     }    
     for (let i=0;i<pageNames.length;i++)
     {
@@ -2493,8 +2498,8 @@ window.clearActive2 = function()
     //console.log("clearActive2");
     for (let i=0;i<elementNames2.length;i++)
     {
-	var e = document.getElementById(elementNames2[i]);
-        e.className="";
+	//var e = document.getElementById(elementNames2[i]);
+        //e.className="";
     }    
     for (let i=0;i<pageNames2.length;i++)
     {
@@ -2517,8 +2522,14 @@ window.menu = function(val)
         //window.location.href="/meshpage.php";
    }
 
+   for(var i=0;i<elementNames.length;i++)
+   {
+    var e = document.getElementById(elementNames[i]);
+    e.classList.remove("active");    
+   }
+
     var e = document.getElementById(elementNames[val]);
-    e.className="active";
+    e.classList.add("active");
     //console.log("BLOCK");
     var e2 = document.getElementById(pageNames[val]);
     e2.style.display="block";
@@ -2538,8 +2549,15 @@ window.menu2 = function(val,id,pushstate)
 {
     //console.log("MENU2");
     //console.log(val);
+
+   for(var i=0;i<elementNames2.length;i++)
+   {
+    var e = document.getElementById(elementNames2[i]);
+    e.classList.remove("active");    
+   }
+
     var e = document.getElementById(elementNames2[val]);
-    e.className="active";
+    e.classList.add("active");
     var e2 = document.getElementById(pageNames2[val]);
     e2.style.display="block";
     
@@ -3563,7 +3581,7 @@ document.getElementById(elementNames[i]).addEventListener("click", function(e) {
 	e.preventDefault();
 	clearActive();
 	var el = document.getElementById(elementNames[i]);
-	el.className = "active";
+	el.classList.add("active");
 	menu(i);
 	});
 }
@@ -3574,7 +3592,7 @@ document.getElementById(elementNames2[i]).addEventListener("click", function(e) 
 	e.preventDefault();
 	clearActive2();
 	var el = document.getElementById(elementNames2[i]);
-	el.className = "active";
+	el.classList.add("active");
 	menu2(i,0,true);
 	});
 }
