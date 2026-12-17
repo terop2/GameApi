@@ -577,7 +577,7 @@ echo "<button class=\"btn btn-danger btn-sm btn-light py-1 px-1 hover-red rounde
    echo "</div>";
    echo "<div class=\"scriptdialogbody\">";
    echo "<div class=\"scriptdialog_inner\">";
-   echo "<pre id=\"scriptdialog_inner$ii\" style=\"font-size: 70%; line-height: 70%;\">";
+   echo "<pre id=\"scriptdialog_inner$ii\" style=\"font-size: 70%; line-height: 70%; overflow-y: hidden;\">";
    echo "</pre>";
    echo "</div>";
    echo "</div>";
