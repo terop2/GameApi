@@ -4381,8 +4381,8 @@ get_cookie_status();
   text-decoration: none !important;
 }
 .hover-red:hover {
-  background-color: var(--bs-primary) !important;
-  color: var(--bs-secondary) !important; /* optional: makes text visible on red */
+  background-color: var(--bs-success) !important;
+  color: var(--bs-success-text-emphasis) !important; /* optional: makes text visible on red */
 }
 .scaled-img {
   max-width: 100%;    /* responsive width */
