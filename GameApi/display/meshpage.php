@@ -775,16 +775,16 @@ echo "var dark_state = dark_str === 'true';";
 echo "if (dark_state==false || dark_exists==false) {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
 echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"light\");";
-echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"light\");";
-echo "document.getElementById(\"navbar\").classList.remove(\"navbar-dark\");";
-echo "document.getElementById(\"navbar\").classList.add(\"navbar-light\");";
+echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"dark\");";
+//echo "document.getElementById(\"navbar\").classList.remove(\"navbar-dark\");";
+//echo "document.getElementById(\"navbar\").classList.add(\"navbar-light\");";
 
 echo "} else {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
 echo "document.getElementById(\"html\").setAttribute(\"data-bs-theme\", \"dark\");";
-echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"dark\");";
-echo "document.getElementById(\"navbar\").classList.remove(\"navbar-light\");";
-echo "document.getElementById(\"navbar\").classList.add(\"navbar-dark\");";
+echo "document.getElementById(\"navbar\").setAttribute(\"data-bs-theme\", \"light\");";
+//echo "document.getElementById(\"navbar\").classList.remove(\"navbar-light\");";
+//echo "document.getElementById(\"navbar\").classList.add(\"navbar-dark\");";
 
 echo "}";
 echo "var btn = document.getElementById(\"toggle_dark\");";
