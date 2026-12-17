@@ -1,120 +1,195 @@
-// Flatly 5.3.8
+// Yeti 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "flatly" !default;
-
 //
-// Color system
-//
+// Configures Bootstrap for this theme. Every value is a default, so it can be
+// overridden with `@use ... with (...)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #ecf0f1 !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #b4bcc2 !default;
-$gray-600: #95a5a6 !default;
-$gray-700: #7b8a8b !default;
-$gray-800: #343a40 !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
+  //
+  // Color system
+  //
 
-$blue:    #2c3e50 !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #e74c3c !default;
-$orange:  #fd7e14 !default;
-$yellow:  #f39c12 !default;
-$green:   #18bc9c !default;
-$teal:    #20c997 !default;
-$cyan:    #3498db !default;
+  $blue:   #008cba !default,
+  $indigo: #5b64e5 !default,
+  $purple: #6f42c1 !default,
+  $pink:   #e83e8c !default,
+  $red:    #f04124 !default,
+  $orange: #fd7e14 !default,
+  $yellow: #e99002 !default,
+  $green:  #43ac6a !default,
+  $teal:   #20c997 !default,
+  $cyan:   #44c2e5 !default,
+  $gray:   #adb5bd !default,
 
-$primary:       $blue !default;
-$secondary:     $gray-600 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-200 !default;
-$dark:          $gray-700 !default;
+  // Bootstrap generates each scale from its 500 step. Pin the grays so they
+  // match the theme's own.
+  $color-tokens: (
+    --gray-025: #fafbfc,
+    --gray-050: #f6f7f8,
+    --gray-100: #f1f2f3,
+    --gray-200: #eee,
+    --gray-300: #d8dbdd,
+    --gray-400: #ccc,
+    --gray-500: #a2a5a7,
+    --gray-600: #888,
+    --gray-700: #535658,
+    --gray-800: #36383a,
+    --gray-900: #222426,
+    --gray-950: #17191a,
+    --gray-975: #0e1011,
+  ) !default,
 
-$min-contrast-ratio:   2.05 !default;
+  // Options
 
-// Links
+  $radius: .25rem !default,
 
-$link-color:                $success !default;
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "secondary": (
+      "base": var(--gray-200),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-800), var(--gray-200)),
+      "bg": var(--gray-200),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--gray-800)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-600), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-200)),
+      "bg": #2da961,
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": color-mix(in oklch, var(--green-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-700), var(--cyan-300)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-200)),
+      "bg": #2ea1c0,
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-600), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-200)),
+      "bg": #ea8d10,
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-// Fonts
+  // Fonts
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-$h1-font-size:                3rem !default;
-$h2-font-size:                2.5rem !default;
-$h3-font-size:                2rem !default;
+  $root-tokens: (
+    --body-font-family: "Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
 
-// Tables
+    // Buttons and inputs
+    --btn-input-padding-x: .5rem,
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
+  ) !default,
 
-$table-color:                 initial !default;
-$table-bg-scale:              0% !default;
+  $type-tokens: (
+    --heading-font-weight: var(--font-weight-semibold),
+  ) !default,
 
-// Dropdowns
+  // Buttons
 
-$dropdown-border-color:             $gray-400 !default;
-$dropdown-link-color:               $gray-700 !default;
-$dropdown-link-hover-color:         $white !default;
-$dropdown-link-hover-bg:            $primary !default;
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-normal),
+  ) !default,
 
-// Navs
+  // Menus
 
-$nav-link-padding-y:                .5rem !default;
-$nav-link-padding-x:                2rem !default;
-$nav-link-disabled-color:           $gray-600 !default;
+  $menu-tokens: (
+    --menu-font-size: var(--font-size-sm),
+    --menu-item-padding-y: .75rem,
+    --menu-divider-bg: light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%)),
+    --menu-item-hover-color: var(--fg-body),
+    --menu-item-hover-bg: var(--bg-2),
+  ) !default,
 
-$nav-tabs-border-color:             $dropdown-border-color !default;
-$nav-tabs-link-hover-border-color:  $nav-tabs-border-color $nav-tabs-border-color transparent !default;
-$nav-tabs-link-active-color:        $success !default;
-$nav-tabs-link-active-border-color: $nav-tabs-link-hover-border-color !default;
+  // Navbar
 
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 70%, transparent),
+    --navbar-hover-color: var(--white),
+  ) !default,
 
-// Navbar
+  // Pagination
 
-$navbar-padding-y:                  1rem !default;
-$navbar-dark-color:                 $white !default;
-$navbar-dark-hover-color:           $success !default;
-$navbar-dark-active-color:          $success !default;
+  $pagination-tokens: (
+    --pagination-color: var(--gray-600),
+    --pagination-border-color: transparent,
+    --pagination-active-border-color: color-mix(in srgb, var(--black) 5%, var(--primary-bg)),
+    --pagination-disabled-color: light-dark(var(--gray-400), var(--gray-700)),
+    --pagination-disabled-bg: transparent,
+    --pagination-disabled-border-color: transparent,
+  ) !default,
 
-$navbar-dark-brand-color:                 $white !default;
-$navbar-dark-brand-hover-color:           $navbar-dark-hover-color !default;
+  // Badges
 
-// Pagination
+  $badge-tokens: (
+    --badge-font-weight: var(--font-weight-semibold),
+    --badge-padding-x: .625rem,
+  ) !default,
 
-$pagination-color:                  $white !default;
-$pagination-bg:                     $success !default;
-$pagination-border-width:           0 !default;
-$pagination-border-color:           transparent !default;
-$pagination-hover-color:            $white !default;
-$pagination-hover-bg:               darken($success, 15%) !default;
-$pagination-hover-border-color:     transparent !default;
-$pagination-active-bg:              $pagination-hover-bg !default;
-$pagination-active-border-color:    transparent !default;
-$pagination-disabled-color:         $gray-200 !default;
-$pagination-disabled-bg:            lighten($success, 15%) !default;
-$pagination-disabled-border-color:  transparent !default;
+  // Forms
 
-// List group
+  $form-control-tokens: (
+    --control-border-color: var(--border-emphasized),
+    --control-box-shadow: none,
+  ) !default,
 
-$list-group-hover-bg:               $gray-200 !default;
-$list-group-disabled-bg:            $gray-200 !default;
+  // Checks, radios, switches and ranges stay visible in both color modes
 
-// Breadcrumbs
+  $check-tokens: (
+    --check-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
 
-$breadcrumb-padding-y:              .375rem !default;
-$breadcrumb-padding-x:              .75rem !default;
-$breadcrumb-border-radius:          .25rem !default;
+  $radio-tokens: (
+    --radio-border-color: color-mix(in oklch, var(--fg-body) 40%, transparent),
+  ) !default,
 
-// Close
+  $switch-tokens: (
+    --switch-bg: color-mix(in oklch, var(--fg-body) 22%, var(--bg-body)),
+    --switch-border-color: var(--switch-bg),
+  ) !default,
 
-$btn-close-color:            $white !default;
-$btn-close-opacity:          .4 !default;
-$btn-close-hover-opacity:    1 !default;
+  $range-tokens: (
+    --range-track-bg: color-mix(in oklch, var(--fg-body) 16%, var(--bg-body)),
+  ) !default
+);

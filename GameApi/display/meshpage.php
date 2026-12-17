@@ -427,14 +427,13 @@ echo "<div class=\"flex-item p-3 m-0 w-8 h-10 text-left\">";
 echo "<div class=\"flex-container d-flex flex-column align-items-center\">";
 echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/view.php'\">3d model viewer</button>";
 echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/gltf_to_zip.php'\">Convert GLTF file to html5 zip</button>";
-echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/AI.php'\">Use fake artificial intelligence to generate scenes</button>";
+//echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/AI.php'\">Use fake artificial intelligence to generate scenes</button>";
 echo "</div>";
 echo "</div>";
 }
 echo "</div>";
 echo "<div style=\"height:50px\"></div>";
-
-echo "<div class=\"flex-container d-flex flex-row flex-wrap align-items-stretch\">";
+echo "<div class=\"row flex-container  d-flex flex-row flex-wrap align-items-stretch\">";
 $cnt = 0;
 $start = $num;
 $startpos = $_GET["ps"];
@@ -489,16 +488,11 @@ $display_labels[$ii] = $label;
 
 
    $url = "/" . $ii; //"meshpage/2&id=" . $ii; // . "&label=" . $id;
-   echo "<div class=\"flex-item col-12 col-sm-6 col-md-4 col-lg-3 p-3 m-0 w-18 h-18 text-center\" itemscope itemtype=\"https://schema.org/CreativeWork\">";
+   echo "<div class=\"fw-bold flex-item col-12 col-sm-6 col-md-4 col-lg-3 p-3 m-0 w-18 h-18 text-center\" itemscope itemtype=\"https://schema.org/CreativeWork\">";
    echo "<div class=\"highlight hover-red child-div top-0 start-0 w-100 h-100\" style=\"border-style: solid; border-width: 2px; border-color: black;\">";
-   echo "<div style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; font-size: 150%; height: 60px; font-family: 'calibri', sans-serif; line-height: 0.95;\" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: center;\"><b>$ii</b></div><div style=\"margin-left: 6px; margin-right: 6px;\"><b> : </b></div><div style=\"text-align: left;\"><b>$label</b></div></div></div></div>";
+   echo "<div  style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; \" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: center;\">$ii</div><div style=\"margin-left: 6px; margin-right: 6px;\"> : </div><div style=\"text-align: left;\">$label</div></div></div></div>";
    echo "<div class=\"\">";
    echo "<div class=\"image\">";
-   // BACKGROUND CHANGE
-   //echo "<layer width=\"200\" height=\"150\">";
-   //echo "<div style=\"width: 200; height:150; background: rgba(0,0,0,1);\"></div>";
-   //echo "</layer>";
-   //echo "<layer width=\"200\" height=\"150\">";
    echo "<a class=\"label\" href=\"$url\" v-on:click.prevent=\"mesh_display(" . $ii . ",'" . $id . "','" . $label ."')\" itemprop=\"url\">";
 
    if (file_exists("user_data/user_terop/screenshot" . $ii . ".webp"))
@@ -525,7 +519,7 @@ $display_labels[$ii] = $label;
    echo "<button id=\"copybutton$ii\" class=\"btn btn-secondary btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"button\" onclick=\"show_copy($ii,'$ump')\" onfocus=\"g_focus3=true;\" onblur=\"g_focus3=false;\">&copy;</button>";
  //  echo "<script>";
 //echo "</script>";
-echo "<button class=\"btn btn-info btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"button\" onclick=\"show_script($ii,'$ump')\" onfocus=\"g_focus2=true;\" onblur=\"g_focus2=false;\" >Script</button>";
+echo "<button class=\"btn btn-success btn-sm btn-light py-1 px-1 hover-red rounded-0\" type=\"button\" onclick=\"show_script($ii,'$ump')\" onfocus=\"g_focus2=true;\" onblur=\"g_focus2=false;\" >Script</button>";
    echo "<form id=\"form" . $ii . "\" method=\"GET\" action=\"/item_to_zip_result.php\">";
    echo "<input type=\"hidden\" name=\"itemnum\" value=\"" . $ii . "\">";
    echo "<input type=\"hidden\" name=\"itemid\" value=\"" . $id . "\">";
@@ -748,7 +742,7 @@ echo "var dark_str = sessionStorage.getItem('dark_enabled');";
 echo "var dark_exists = dark_str !== null;";
 echo "var dark_state = dark_str === 'true';";
 echo "if (dark_state==false || dark_exists==false) {";
-echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_flatly.min.css\";";
+echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_yeti.min.css\";";
 echo "} else {";
 echo "document.getElementById(\"bootstrap-css\").href=\"bootstrap_slate.min.css\";";
 echo "}";

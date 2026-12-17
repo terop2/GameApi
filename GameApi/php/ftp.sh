@@ -29,6 +29,10 @@ finish()
     fi
 }
 copy_it bootstrap_slate.min.css
+copy_it bootstrap_yeti.min.css
+copy_it bootstrap_materia.min.css
+copy_it bootstrap_sandstone.min.css
+copy_it bootstrap_simplex.min.css
 #copy_it bootstrap_flatly.min.css
 #copy_it bootstrap.bundle.min.js
 #copy_it itch_3d_model_viewer.php
@@ -45,6 +49,7 @@ copy_it mesh_iframe.php
 copy_it mesh_fullscreen.php
 copy_it _bootswatch.scss
 copy_it _variables.scss
+copy_it _index.scss
 copy_it bootstrap.css
 copy_it unknown.webp
 copy_it cookies.php
