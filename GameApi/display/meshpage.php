@@ -118,6 +118,7 @@ if ("$machine"=="terop-pc2") {
 <head>
 <title>AI 3D Engine - Create 3D Worlds with Claude AI</title>
 <link rel="stylesheet" id="bootstrap-css" href="" media="print" onload="this.media='all'" crossorigin="anonymous">
+<link rel="stylesheet" href="bootstrap_yeti.min.css">
 
 <?php
 $page = $_GET["p"];
@@ -265,44 +266,45 @@ $highmem = js_highmem();
 <!-- new navbar -->
 <div id="navbar1" style="display:none">
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary" data-bs-theme="light">
   <div class="container-fluid">
 
     <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#mainNavbar"
-            aria-controls="mainNavbar"
+            data-bs-target="#navbar_id"
+            aria-controls="navbar_id"
             aria-expanded="false"
             aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
 
-<div class="topnav collapse navbar-collapse">
-  <ul class="navbar-nav me-auto  mb-2 mb-lg-0">
-  <li class="nav-item">
+<div class="topnav collapse navbar-collapse" id="navbar_id">
+  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <li class="nav-item mx-2">
   <a class="nav-link active" href="#" id="menu_main"><?php echo "$sitename"; ?></a>
   </li>
   <li class="nav-item">
-  <a href="#" id="menu_AI">AI</a>
+  <a class="nav-link" href="#" id="menu_AI">AI</a>
   </li>
   <li class="nav-item">
-  <a href="#" id="menu_tool">tool download</a>
+  <a class="nav-link" href="#" id="menu_tool">tool download</a>
   </li>
   <li class="nav-item">
-  <a href="#" id="menu_faq">faq</a>
+  <a class="nav-link" href="#" id="menu_faq">faq</a>
   </li>
   <li class="nav-item">
-  <a href="#" id="menu_tutorial">docs</a>
+  <a class="nav-link" href="#" id="menu_tutorial">docs</a>
   </li>
   <li class="nav-item">
-  <a href="#" id="menu_about">about</a>
+  <a class="nav-link" href="#" id="menu_about">about</a>
   </li>
 </ul>
 </div>
 
 </div>
 </nav>
+</div>
 <div id="navbar2" style="display:none">
 <div class="topnav">
   <a class="active" href="#" id="menu_main2"><?php echo "$sitename"; ?></a>
