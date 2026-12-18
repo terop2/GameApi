@@ -360,6 +360,10 @@ public:
 
   void handle_event(MainLoopEvent &e)
   {
+    if (m_item)
+      {
+	m_item->handle_event(e);
+      }
   }
   void Collect(CollectVisitor &vis) {
     int s = vec.size();
@@ -398,6 +402,7 @@ public:
 	int c = (time - s_time)/time_delta;
 	item = vec[c];
       }
+    m_item=item;
     item->execute(e);
   }  
 private:
@@ -407,6 +412,7 @@ private:
   float s_time;
   float time_delta;
   bool repeat;
+  MainLoopItem *m_item = 0;
 };
 
 EXPORT GameApi::ML GameApi::SpriteApi::alt_ml_array(EveryApi &ev, std::vector<ML> vec, float start_time, float time_delta, bool repeat)

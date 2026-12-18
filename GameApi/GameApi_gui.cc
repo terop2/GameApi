@@ -8291,6 +8291,10 @@ void add_params_linkage(std::vector<CodeGenLine> &lines, std::vector<CodeGenVect
   for(int i=0;i<s;i++)
     {
       CodeGenLine l = lines[i];
+      if (line_map.find(l.label_num)!=line_map.end())
+	{
+	  std::cout << "Error: Label reuse: " << l.label_num << std::endl;
+	}
       line_map[l.label_num] = i;
       //std::cout << "Map: " << l.label_num << "=" << i << std::endl;
     }
