@@ -6575,12 +6575,13 @@ EXPORT void GameApi::PolygonApi::update_vertex_array(GameApi::VA va, GameApi::P 
     ti_global = 0;
     pthread_mutex_unlock(ti_global_mutex);
     //std::cout << "lock 2 release" << std::endl;
+    bool last_transfer = thread_counter==num_threads;
     pthread_mutex_lock(gmutex2);
     g_lock2 = false;
     pthread_cond_signal(g_cond2);
     pthread_mutex_unlock(gmutex2);
     //pthread_mutex_unlock(mutex2); // release other process
-    if (thread_counter==num_threads) break;
+    if (last_transfer) break;
   }
  
   for(int i=0;i<num_threads;i++)
@@ -7047,12 +7048,13 @@ EXPORT GameApi::VA GameApi::PolygonApi::create_vertex_array(GameApi::P p, bool k
       ti_global = 0;
       pthread_mutex_unlock(ti_global_mutex);
       //std::cout << "rel 2" << std::endl;
+      bool last_transfer = thread_counter==num_threads;
       pthread_mutex_lock(gmutex2);
       g_lock2 = false;
       pthread_cond_signal(g_cond2);
       pthread_mutex_unlock(gmutex2);
       //pthread_mutex_unlock(mutex2); // release other process
-      if (thread_counter==num_threads||error) break;
+      if (last_transfer||error) break;
     }
     //ProgressBar(66665+unique_id,2,4,"create_vertex_array");
 
