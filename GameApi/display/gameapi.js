@@ -144,14 +144,6 @@ function module_deps() {
 	}
 }
 
-async function lockLandscape()
-{
-   try {
-     await screen.orientation.lock("landscape");
-     } catch(e) {
-       console.log("Orientation lock failed:", e);
-     }
-}
 
 function set_mobile_landscape_mode()
 {    
@@ -170,7 +162,6 @@ function set_mobile_landscape_mode()
     el2.style.height="300px";
     el2.width="800px";
     el2.height="600px";
-    lockLandscape();
     setTimeout(function() { module_deps() },1);
 
 }
