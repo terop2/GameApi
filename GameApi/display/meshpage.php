@@ -3826,6 +3826,14 @@ function choose_iframe_vs_canvas2(id,txt)
 }
 
 
+async function lockLandscape()
+{
+   try {
+     await screen.orientation.lock("landscape");
+     } catch(e) {
+       console.log("Orientation lock failed:", e);
+     }
+}
 
 function choose_iframe_vs_canvas(id)
 {
@@ -3897,6 +3905,7 @@ echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
    echo "el2.width=800+340-25;\n";
    echo "el2.height=600+340-120;\n";
    echo "Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});";
+   echo "lockLandscape();\n";
 }
 ?>
 
@@ -3908,7 +3917,6 @@ echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
     Module.ccall('set_aspect', null, ['number','number'], [4,3], {async:true});
     Module.ccall('set_meshpage_landscape', null, ['number'], [0], {async:true});
    }
-
 }
 
 function choose_fullscreen(id)
