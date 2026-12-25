@@ -3833,6 +3833,60 @@ function choose_iframe_vs_canvas(id)
     .then(x => x.text())
     .then(y => choose_iframe_vs_canvas2(id,y));
 }
+
+
+function android_orientationchange()
+{
+   var el = document.getElementById("iframe");
+   var el2 = document.getElementById("canvas");
+   if (screen.orientation.type.startsWith("landscape")) {
+     document.documentElement.requestFullscreen({ navigationUI: "hide"});
+     el.style.transform="rotate(0deg)";    
+     el.style.transform_origin="top left";       
+     el2.style.transform="rotate(0deg)";
+     el2.style.transform_origin="top left";
+
+	el.style.position="absolute";
+	el.style.width="99.5vw";
+	el.style.height="99.5vh";
+	el.style.object_fit="contain";
+	el.style.aspect_ratio="16/9";
+	el.style.top="1px";
+	el.style.left="1px";
+  	el.style.zIndex="10";
+
+	el2.style.position="absolute";
+	el2.style.width="99.5vw";
+	el2.style.height="99.5vh";
+	el2.style.object_fit="contain";
+	el2.style.aspect_ratio="16/9";
+	el2.style.top="1px";
+	el2.style.left="1px";
+  	el2.style.zIndex="10";
+
+
+     Module.ccall('set_meshpage_landscape', null, ['number'], [0], {async:true});
+
+
+    } else {
+     document.documentElement.requestFullscreen({ });
+     el.style.transform="rotate(90deg)";    
+     el.style.transform_origin="top left";       
+     el2.style.transform="rotate(90deg)";
+     el2.style.transform_origin="top left";
+   el.style.width="99.5vh";	     
+   el.style.height="99.5vw";
+   el2.style.width="99.5vh";
+   el2.style.height="99.5vw";
+   el.style.left="-54.5%";
+   el2.style.left="-54.5%";
+   el.style.top="175px";
+   el2.style.top="175px";
+
+     Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
+     }
+}
+
 var g_fullscreen = false;
 function choose_fullscreen2(id, txt)
 {
@@ -3897,6 +3951,9 @@ echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
    echo "el2.width=800+340-25;\n";
    echo "el2.height=600+340-120;\n";
    echo "Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});";
+   echo "screen.orientation.addEventListener(\"change\", () => {\n";
+   echo "   android_orientationchange();\n";
+   echo "});\n";
 }
 ?>
 
