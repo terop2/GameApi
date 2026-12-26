@@ -144,6 +144,42 @@ function module_deps() {
 	}
 }
 
+function android_orientationchange()
+{
+   var el = document.getElementById("iframe");
+   var el2 = document.getElementById("canvas");
+   if (screen.orientation.type.startsWith("landscape")) {
+     document.documentElement.requestFullscreen({ navigationUI: "hide"});
+     el2.style.transform="rotate(0deg)";
+       el2.style.transform_origin="top left";
+
+	el2.style.position="absolute";
+	el2.style.width="94.5vw"; 
+	el2.style.height="96.5vh";
+	el2.style.object_fit="contain";
+	el2.style.aspect_ratio="16/9";
+	el2.style.top="1px";
+	el2.style.left="1px";
+  	el2.style.zIndex="10";
+
+       
+     Module.ccall('set_meshpage_landscape', null, ['number'], [0], {async:true});
+	
+   } else {
+     document.documentElement.requestFullscreen({ });
+    el2.style.transform="translate(76%,0px) scale(1.0,1.5) rotate(90deg)";
+    el2.style.transformOrigin="top left";
+     Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
+
+       el2.style.width="63.5vh"; 
+       el2.style.height="96.5vw"; 
+   el2.style.left="-3.5%"; // "-61.0%";
+   el2.style.top="1px";
+
+       
+   }
+	  
+}
 
 function set_mobile_landscape_mode()
 {    
@@ -164,6 +200,11 @@ function set_mobile_landscape_mode()
     el2.height="600px";
     setTimeout(function() { module_deps() },1);
 
+   screen.orientation.addEventListener("change", () => {
+      android_orientationchange();
+   });
+
+    
 }
 
 
