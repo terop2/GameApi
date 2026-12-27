@@ -3908,21 +3908,21 @@ if (txt!="0")
       el3.style.display="block";
        el4.style.display="none";
 	el.style.position="absolute";
-	el.style.width="99vw";
+	el.style.width="98.0vw";
 	el.style.height="56vw";
 	el.style.object_fit="contain";
 	el.style.aspect_ratio="16/9";
-	el.style.top="0px";
-	el.style.left="0px";
+	el.style.top="2px";
+	el.style.left="2px";
   	el.style.z_index="10";
 
 	el2.style.position="absolute";
-	el2.style.width="99vw";
+	el2.style.width="98.0vw";
 	el2.style.height="56vw";
 	el2.style.object_fit="contain";
 	el2.style.aspect_ratio="16/9";
-	el2.style.top="0px";
-	el2.style.left="0px";
+	el2.style.top="2px";
+	el2.style.left="2px";
   	el2.style.z_index="10";
 
     Module.ccall('set_aspect', null, ['number','number'], [16,9], {async:true});
