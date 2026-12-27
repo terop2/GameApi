@@ -887,13 +887,13 @@ echo "<canvas class=\"ems\" id=\"gpucanvas\" style=\"width:330px; height: 247px;
 echo "<iframe scrolling=\"no\" class=\"ems\" id=\"iframe\" style=\"display:none; width:800px; height:600px;\" width=\"800\” height=\"600\” oncontextmenu=\"event.preventDefault()\" tabindex=\"0\"></iframe>";
 
 
-
+echo "<div id=\"canvasmargin\" style=\"display:block; position: absolute; width: 100vw; height: 56vw; top: 0px; left: 0px; background-color: white;\">";
 if ($mobile=="yes") {
 echo "<canvas class=\"ems\" id=\"canvas\" style=\"width:330px; height:247px\" width=\"330\" height=\"247\" oncontextmenu=\"event.preventDefault()\" tabindex=\"0\"></canvas>";
 } else {
 echo "<canvas class=\"ems\" id=\"canvas\" style=\"width:800px; height:600px\" width=\"800\" height=\"600\" oncontextmenu=\"event.preventDefault()\" tabindex=\"0\"></canvas>";
 }
-
+echo "</div>";
 
 ?>
 </div>
@@ -3839,6 +3839,10 @@ function android_orientationchange()
 {
    var el = document.getElementById("iframe");
    var el2 = document.getElementById("canvas");
+   var el3 = document.getElementById("canvasmargin");
+   el3.style.setProperty("margin","0px", "important");
+   //el3.style.setProperty("background-color", "white", "important");
+   //alert(screen.orientation.type);
    if (screen.orientation.type.startsWith("landscape")) {
      document.documentElement.requestFullscreen({ navigationUI: "hide"});
      el.style.transform="rotate(0deg)";    
@@ -3869,19 +3873,19 @@ function android_orientationchange()
 
 
     } else {
-     document.documentElement.requestFullscreen({ });
+     document.documentElement.requestFullscreen({ navigationUI: "hide"});
      el.style.transform="rotate(90deg)";    
      el.style.transform_origin="top left";       
      el2.style.transform="rotate(90deg)";
      el2.style.transform_origin="top left";
    el.style.width="99.5vh";	     
-   el.style.height="99.5vw";
+   el.style.height="99.0vw"; // "99.5vw";
    el2.style.width="99.5vh";
-   el2.style.height="99.5vw";
-   el.style.left="-54.5%";
-   el2.style.left="-54.5%";
-   el.style.top="175px";
-   el2.style.top="175px";
+   el2.style.height="99.0vw";
+   el.style.left="-54.3%"; // "-54.5%";
+   el2.style.left="-54.3%";
+   el.style.top="176px"; // "175px";
+   el2.style.top="176px";
 
      Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
      }
