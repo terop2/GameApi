@@ -529,9 +529,9 @@ $display_labels[$ii] = $label;
 
    if (file_exists("user_data/user_terop/screenshot" . $ii . ".webp"))
    {
-   echo "<img class=\"object-fit-cover screenshot displayimage\" loading=\"lazy\" src=\"user_data/user_terop/screenshot" . $ii . ".webp\" id=\"displayimage" . $iii . "\" class=\"displayimage screenshot\" style=\"width: 100%; aspect-ratio: 4/3; image-rendering: crisp-edges;  transform: scale(1.0);\" width=\"200\" height=\"180\" draggable=\"false\"   crossorigin/>";
+   echo "<img class=\"object-fit-cover screenshot displayimage\" loading=\"lazy\" src=\"user_data/user_terop/screenshot" . $ii . ".webp\" id=\"displayimage" . $iii . "\" class=\"displayimage screenshot\" style=\"width: 100%; aspect-ratio: 4/3; image-rendering: crisp-edges;  transform: scale(1.0); border-top: 2px solid black; \" width=\"200\" height=\"180\" draggable=\"false\"   crossorigin/>";
    } else {
-   echo "<img class=\"object-fit-cover screenshot displayimage\" loading=\"lazy\" src=\"unknown.webp\" id=\"displayimage" . $iii . "\" class=\"displayimage screenshot\" style=\"width: 100%; aspect-ratio: 4/3; image-rendering: crisp-edges; transform: scale(1.0);\" width=\"200\" height=\"180\" draggable=\"false\"  crossorigin/>";
+   echo "<img class=\"object-fit-cover screenshot displayimage\" loading=\"lazy\" src=\"unknown.webp\" id=\"displayimage" . $iii . "\" class=\"displayimage screenshot\" style=\"width: 100%; aspect-ratio: 4/3; image-rendering: crisp-edges; transform: scale(1.0); border-top: 2px solid black; \" width=\"200\" height=\"180\" draggable=\"false\"  crossorigin/>";
    }
    //echo "</layer>";
    // src=\"" . $filename . "\"
