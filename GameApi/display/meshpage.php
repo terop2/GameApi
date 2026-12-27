@@ -263,9 +263,9 @@ $highmem = js_highmem();
 <div id="app" class="container-lg" v-cloak>
 
 <!-- new navbar -->
-<div id="navbar1" style="display:none">
+<div id="navbar1" style="display:none; ">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary" data-bs-theme="dark" id="navbar">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary" data-bs-theme="dark" id="navbar" style="border-style: solid; border-width: 2px; border-radius: 12px; border-color: white;">
   <div class="container-fluid">
 
     <button class="navbar-toggler" type="button"
@@ -278,7 +278,7 @@ $highmem = js_highmem();
     </button>
 
 
-<div class="collapse navbar-collapse" id="navbar-id">
+<div class="collapse navbar-collapse" id="navbar-id" >
 <ul class="navbar-nav me-auto mb-2 mb-lg-0">  
    <li class="nav-item">
   <a class="nav-link" href="#" id="menu_main"><?php echo "$sitename"; ?></a>
@@ -316,8 +316,8 @@ $highmem = js_highmem();
 <!--div align=center><a href='https://www.counter12.com'><img src='https://www.counter12.com/img-bADA3C7cY969169y-5.gif' border='0' alt='contador'></a><script type='text/javascript' src='https://www.counter12.com/ad.js?id=bADA3C7cY969169y'></script></div-->
 
 
-<div align="center">
-<div align="center" class="d-inline-block bg-black text-success p-1 rounded font-monospace fs-1">
+<div align="center" >
+<div align="center" class="d-inline-block bg-black text-success p-1 rounded-4 font-monospace fs-1"><div class="mt-2 mx-3">
 
 <?php
 
@@ -358,12 +358,13 @@ visit_counter_inc2("mesh");
 ?>
 </div>
 </div>
+</div>
 
 
 
-<div id="dark_div" class="dark_div d-flex justify-content-end" ><div><label>dark mode:</label><button @click="dark_toggle()" id="toggle_dark" class="toggle">❌</button></div></div>
+<div id="dark_div" class="dark_div d-flex justify-content-end" ><div><label>dark mode:</label><button @click="dark_toggle()" id="toggle_dark" class="toggle" style="border-style: solid; border-width: 0px; border-radius: 8px; border-color: white;">❌</button></div></div><br>
 
-<div id="pthreads_div" class="pthreads_div d-flex justify-content-end" ><div><label>pthreads:</label><button @click="pthread_toggle()" id="toggle_pthreads" class="toggle">✅</button></div></div>
+<div id="pthreads_div" class="pthreads_div d-flex justify-content-end" ><div><label>pthreads:</label><button @click="pthread_toggle()" id="toggle_pthreads" class="toggle" style="border-style: solid; border-width: 0px; border-radius: 8px; border-color: white;">✅</button></div></div>
 
 
 <div class="main" id="main" style="display:none;">
@@ -456,9 +457,9 @@ function isMobileBrowser()
 if (!isMobileBrowser()) {
 echo "<div class=\"flex-item p-3 m-0 w-8 h-10 text-left\">";
 echo "<div class=\"flex-container d-flex flex-column align-items-center\">";
-echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/view.php'\">3d model viewer</button>";
-echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/gltf_to_zip.php'\">Convert GLTF file to html5 zip</button>";
-//echo "<button type=\"button\" style=\"width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/AI.php'\">Use fake artificial intelligence to generate scenes</button>";
+echo "<button type=\"button\" style=\"border-style: solid; border-width: 2px; border-radius: 8px; border-color: black; width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/view.php'\">3d model viewer</button>";
+echo "<button type=\"button\" style=\"border-style: solid; border-width: 2px; border-radius: 8px; border-color: black; width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/gltf_to_zip.php'\">Convert GLTF file to html5 zip</button>";
+//echo "<button type=\"button\" style=\"border-style: solid; border-width: 2px; border-radius: 8px; border-color: black; width: 380px; font-size: 150%;\" class=\"btn btn-primary m-2 p-2 h-10\" onclick=\"window.location='$https://$site/AI.php'\">Use fake artificial intelligence to generate scenes</button>";
 echo "</div>";
 echo "</div>";
 }
@@ -520,7 +521,7 @@ $display_labels[$ii] = $label;
 
    $url = "/" . $ii; //"meshpage/2&id=" . $ii; // . "&label=" . $id;
    echo "<div class=\"fw-bold flex-item col-12 col-sm-6 col-md-4 col-lg-3 p-3 m-0 w-18 h-18 text-center\" itemscope itemtype=\"https://schema.org/CreativeWork\">";
-   echo "<div class=\"highlight hover-red child-div top-0 start-0 w-100 h-100\" style=\"border-style: solid; border-width: 2px; border-color: black;\">";
+   echo "<div class=\"highlight hover-red child-div top-0 start-0 w-100 h-100\" style=\"border-style: solid; border-width: 2px; border-radius: 8px; border-color: black;\">";
    echo "<div  style=\"display: flex; align-items: center;\"><div style=\"display: flex; padding: 8px; width: 100%; \" class=\"label align-items-center justify-content-center\" align=\"center\"><div style=\"display:flex; justify-content: center;\"><div style=\"text-align: center;\">$ii</div><div style=\"margin-left: 6px; margin-right: 6px;\"> : </div><div style=\"text-align: left;\">$label</div></div></div></div>";
    echo "<div class=\"\">";
    echo "<div class=\"image\">";
@@ -1991,7 +1992,12 @@ window.addEventListener("unhandledrejection", e => {
 .navbar .nav-item:hover .nav-link {
     background-color: var(--bs-emphasis-color);
    color: var(--bs-secondary-bg);
+   border-style: solid;
+   border-radius: 4px;
+   border-color: white;
+
 }
+
 
 code {
     color: #333;
