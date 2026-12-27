@@ -1507,7 +1507,7 @@ Advanced usage/web server config:
 require_once("user.php");
 ?>
 
-PURCHASE LICENCES: <a href="pp/paypal.php" crossorigin referrerpolicy="no-referrer-when-downgrade">HERE</a>(130&#8364;) (LGPL/GPL)
+SOFTWARE LICENSE: (LGPL/GPL)
 
 <p><br>
 STABLE RELEASE: WIN:
