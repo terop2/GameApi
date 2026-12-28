@@ -3944,6 +3944,7 @@ if ($mobile == "yes") {
    echo "el2.style.height=\"98vw\";\n";
 
    echo "var h = window.innerHeight;\n";
+   //echo "alert(h);\n";
    echo "if (h==566) {\n";
    echo "el.style.left=\"-37%\";\n";
    echo "el2.style.left=\"-37%\";\n";
