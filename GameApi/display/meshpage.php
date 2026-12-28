@@ -3853,9 +3853,9 @@ function android_orientationchange()
    if (screen.orientation.type.startsWith("landscape")) {
      document.documentElement.requestFullscreen({ navigationUI: "hide"});
      el.style.transform="rotate(0deg)";    
-     el.style.transform_origin="top left";       
+     el.style.transformOrigin="center center";       
      el2.style.transform="rotate(0deg)";
-     el2.style.transform_origin="top left";
+     el2.style.transformOrigin="center center";
 
 	el.style.position="absolute";
 	el.style.width="99.5vw";
@@ -3878,9 +3878,9 @@ function android_orientationchange()
     } else {
      document.documentElement.requestFullscreen({ navigationUI: "hide"});
      el.style.transform="rotate(90deg)";    
-     el.style.transform_origin="top left";       
+     el.style.transformOrigin="center center";       
      el2.style.transform="rotate(90deg)";
-     el2.style.transform_origin="top left";
+     el2.style.transformOrigin="center center";
    el.style.width="99.5vh";	     
    el.style.height="99.0vw"; // "99.5vw";
    el2.style.width="99.5vh";
@@ -3935,13 +3935,14 @@ if (txt!="0")
 $mobile = js_mobile();
 if ($mobile == "yes") {
    echo "el.style.transform=\"rotate(90deg)\";\n";
-   echo "el.style.transform_origin=\"top left\";\n";
+   echo "el.style.transformOrigin=\"center center\";\n";
    echo "el2.style.transform=\"rotate(90deg)\";\n";
-   echo "el2.style.transform_origin=\"top left\";\n";
+   echo "el2.style.transformOrigin=\"center center\";\n";
    echo "el.style.width=\"98dvh\";\n"; // 90
    echo "el.style.height=\"98vw\";\n";
    echo "el2.style.width=\"98dvh\";\n"; // 90
    echo "el2.style.height=\"98vw\";\n";
+
    echo "var h = window.innerHeight;\n";
    echo "if (h==566) {\n";
    echo "el.style.left=\"-37%\";\n";
@@ -3954,6 +3955,7 @@ if ($mobile == "yes") {
    echo "el.style.top=\"147px\";\n";
    echo "el2.style.top=\"147px\";\n";
    echo "}\n";
+   
    //echo "el.width=\"800\";\n";
    //echo "el.height=\"600\";\n";
 echo "var agent = navigator.userAgent;\n";
