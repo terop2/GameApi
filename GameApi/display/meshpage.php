@@ -3944,7 +3944,15 @@ if ($mobile == "yes") {
    echo "el2.style.height=\"98vw\";\n";
 
    echo "var h = window.innerHeight;\n";
+   echo "if (h>=511 && h<=566) {\n";
+   echo "var l = (735-2*h)/11;\n";
+   echo "var t = 125;\n";
+   echo "el.style.left=l.toString() + \"%\";\n";
+   echo "el2.style.left=l.toString() + \"%\";\n";
+   echo "el.style.top=t.toString()+\"px\";\n";
+   echo "el2.style.top=t.toString()+\"px\";\n";
    //echo "alert(h);\n";
+/*   
    echo "if (h==566) {\n"; // from meshpage.php -> click to open
    echo "el.style.left=\"-37%\";\n";
    echo "el2.style.left=\"-37%\";\n";
@@ -3964,7 +3972,8 @@ if ($mobile == "yes") {
    echo "el.style.left=\"-27%\";\n";
    echo "el2.style.left=\"-27%\";\n";
    echo "el.style.top=\"125px\";\n";
-   echo "el2.style.top=\"125px\";\n";   
+   echo "el2.style.top=\"125px\";\n";
+   */
    echo "} else {\n"; // from meshpage.org/450
    echo "el.style.left=\"-45%\";\n";
    echo "el2.style.left=\"-45%\";\n";
