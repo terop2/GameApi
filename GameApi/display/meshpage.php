@@ -3938,14 +3938,22 @@ if ($mobile == "yes") {
    echo "el.style.transform_origin=\"top left\";\n";
    echo "el2.style.transform=\"rotate(90deg)\";\n";
    echo "el2.style.transform_origin=\"top left\";\n";
-   echo "el.style.width=\"90vh\";\n";
+   echo "el.style.width=\"98dvh\";\n"; // 90
    echo "el.style.height=\"98vw\";\n";
-   echo "el2.style.width=\"90vh\";\n";
+   echo "el2.style.width=\"98dvh\";\n"; // 90
    echo "el2.style.height=\"98vw\";\n";
+   echo "var h = window.innerHeight;\n";
+   echo "if (h==566) {\n";
    echo "el.style.left=\"-37%\";\n";
    echo "el2.style.left=\"-37%\";\n";
    echo "el.style.top=\"125px\";\n";
    echo "el2.style.top=\"125px\";\n";
+   echo "} else {\n";
+   echo "el.style.left=\"-45%\";\n";
+   echo "el2.style.left=\"-45%\";\n";
+   echo "el.style.top=\"147px\";\n";
+   echo "el2.style.top=\"147px\";\n";
+   echo "}\n";
    //echo "el.width=\"800\";\n";
    //echo "el.height=\"600\";\n";
 echo "var agent = navigator.userAgent;\n";
