@@ -3619,8 +3619,10 @@ document.getElementById(elementNames2[i]).addEventListener("click", function(e) 
 window.onresize = resize_event;
 window.setTimeout(function() { resize_event(null); },30);
 
+var g_resize_enabled = true;
 
 function resize_event(event) {
+  if (!g_resize_enabled) return;
   var wd = window.innerWidth;
   var hd = window.innerHeight;
   var wd2 = wd/800.0;
@@ -3843,6 +3845,7 @@ function choose_iframe_vs_canvas(id)
 
 function android_orientationchange()
 {
+   g_resize_enabled = false;
    var el = document.getElementById("iframe");
    var el2 = document.getElementById("canvas");
    var el3 = document.getElementById("canvasmargin");
@@ -3893,8 +3896,13 @@ function android_orientationchange()
    el.style.top="176px"; // "175px";
    el2.style.top="176px";
 
+
      Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
      }
+     window.scrollTo(0,0);
+   //el2.width=800+340-25;
+   //el2.height=600+340-120;
+
 }
 
 var g_fullscreen = false;
@@ -3958,12 +3966,13 @@ echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
 
      echo "var dpr = window.devicePixelRatio || 1;";
      //echo "if (mobile) dpr=1;\n";
-   echo "el2.width=800+340-25;\n";
-   echo "el2.height=600+340-120;\n";
+   //echo "el2.width=800+340-25;\n";
+   //echo "el2.height=600+340-120;\n";
    echo "Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});";
    echo "screen.orientation.addEventListener(\"change\", () => {\n";
    echo "   android_orientationchange();\n";
    echo "});\n";
+   echo "g_resize_enabled=true;\n";
 }
 ?>
 

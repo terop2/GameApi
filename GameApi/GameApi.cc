@@ -40970,7 +40970,9 @@ IMPORT EM_JS(double, getDevicePixelRatio, (), {
     if (agent.indexOf("Mobile") != -1) mobile = true;
     if (mobile) return 1.0;
     */
-    return (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 0.5;
+    var ratio = window.devicePixelRatio;
+    if (typeof ratio !== "number" || !isFinite(ratio) || ratio <=0) return 2.0;
+    return ratio;
 });
 #else
 double getDevicePixelRatio() { return 1.0; }
