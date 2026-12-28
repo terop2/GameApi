@@ -3949,6 +3949,11 @@ if ($mobile == "yes") {
    echo "el2.style.left=\"-37%\";\n";
    echo "el.style.top=\"125px\";\n";
    echo "el2.style.top=\"125px\";\n";
+   echo "} else if(h==532) {\n";
+   echo "el.style.left=\"-33%\";\n";
+   echo "el2.style.left=\"-33%\";\n";
+   echo "el.style.top=\"120px\";\n";
+   echo "el2.style.top=\"120px\";\n";   
    echo "} else {\n";
    echo "el.style.left=\"-45%\";\n";
    echo "el2.style.left=\"-45%\";\n";
