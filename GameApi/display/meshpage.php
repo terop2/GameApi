@@ -3850,8 +3850,6 @@ function android_orientationchange()
    var el2 = document.getElementById("canvas");
    var el3 = document.getElementById("canvasmargin");
    el3.style.setProperty("margin","0px", "important");
-   //el3.style.setProperty("background-color", "white", "important");
-   //alert(screen.orientation.type);
    if (screen.orientation.type.startsWith("landscape")) {
      document.documentElement.requestFullscreen({ navigationUI: "hide"});
      el.style.transform="rotate(0deg)";    
@@ -3862,8 +3860,6 @@ function android_orientationchange()
 	el.style.position="absolute";
 	el.style.width="99.5vw";
 	el.style.height="99.5vh";
-	el.style.object_fit="contain";
-	el.style.aspect_ratio="16/9";
 	el.style.top="1px";
 	el.style.left="1px";
   	el.style.zIndex="10";
@@ -3871,8 +3867,6 @@ function android_orientationchange()
 	el2.style.position="absolute";
 	el2.style.width="99.5vw";
 	el2.style.height="99.5vh";
-	el2.style.object_fit="contain";
-	el2.style.aspect_ratio="16/9";
 	el2.style.top="1px";
 	el2.style.left="1px";
   	el2.style.zIndex="10";
@@ -3900,8 +3894,6 @@ function android_orientationchange()
      Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
      }
      window.scrollTo(0,0);
-   //el2.width=800+340-25;
-   //el2.height=600+340-120;
 
 }
 
@@ -3924,8 +3916,6 @@ if (txt!="0")
 	el.style.position="absolute";
 	el.style.width="98.0vw";
 	el.style.height="56vw";
-	el.style.object_fit="contain";
-	el.style.aspect_ratio="16/9";
 	el.style.top="2px";
 	el.style.left="2px";
   	el.style.z_index="10";
@@ -3933,8 +3923,6 @@ if (txt!="0")
 	el2.style.position="absolute";
 	el2.style.width="98.0vw";
 	el2.style.height="56vw";
-	el2.style.object_fit="contain";
-	el2.style.aspect_ratio="16/9";
 	el2.style.top="2px";
 	el2.style.left="2px";
   	el2.style.z_index="10";
@@ -3966,8 +3954,8 @@ echo "if (agent.indexOf(\"Mobile\") != -1) mobile = true;\n";
 
      echo "var dpr = window.devicePixelRatio || 1;";
      //echo "if (mobile) dpr=1;\n";
-   //echo "el2.width=800+340-25;\n";
-   //echo "el2.height=600+340-120;\n";
+   //echo "el2.width=(800+340-25)*dpr;\n";
+   //echo "el2.height=(600+340-120)*dpr;\n";
    echo "Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});";
    echo "screen.orientation.addEventListener(\"change\", () => {\n";
    echo "   android_orientationchange();\n";
