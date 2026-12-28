@@ -3954,7 +3954,17 @@ if ($mobile == "yes") {
    echo "el.style.left=\"-33%\";\n";
    echo "el2.style.left=\"-33%\";\n";
    echo "el.style.top=\"120px\";\n";
-   echo "el2.style.top=\"120px\";\n";   
+   echo "el2.style.top=\"120px\";\n";
+   echo "} else if(h==522) {\n"; // from meshpage.php -> click to open
+   echo "el.style.left=\"-30%\";\n";
+   echo "el2.style.left=\"-30%\";\n";
+   echo "el.style.top=\"130px\";\n";
+   echo "el2.style.top=\"130px\";\n";   
+   echo "} else if(h==511) {\n"; // from meshpage.php -> click to open
+   echo "el.style.left=\"-27%\";\n";
+   echo "el2.style.left=\"-27%\";\n";
+   echo "el.style.top=\"125px\";\n";
+   echo "el2.style.top=\"125px\";\n";   
    echo "} else {\n"; // from meshpage.org/450
    echo "el.style.left=\"-45%\";\n";
    echo "el2.style.left=\"-45%\";\n";
