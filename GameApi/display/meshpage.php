@@ -3893,7 +3893,7 @@ function android_orientationchange()
 
      Module.ccall('set_meshpage_landscape', null, ['number'], [1], {async:true});
      }
-     window.scrollTo(0,0);
+     //window.scrollTo(0,0);
 
 }
 
@@ -3944,12 +3944,14 @@ if ($mobile == "yes") {
    echo "el2.style.height=\"98vw\";\n";
 
    echo "var h = window.innerHeight;\n";
+   //echo "alert(h);\n";
    echo "if (h>=511 && h<=566) {\n";
    //echo "var l = (735-2*h)/11;\n";
    //echo "var t = 125;\n";
    echo "var x = h - 532;\n";
-   echo "var l = -0.00002544*x*x*x - 0.0005*x*x -0.325*x - 33;\n";
-   echo "var t = (3.0/1700.0)*x*x*x + (1.0/20.0)*x*x - (31.0/100.0)*x + 120;\n";
+   echo "var l = 9.896520592*Math.pow(10,-5)*h*h*h - 0.1561792486*h*h + 81.85393083*h-14277.88469;\n";
+   echo "var t = 0.0017333379633*h*h*h - 2.78193798184*h*h+1486.92464177*h-264555.255715;\n";
+   //echo "alert(h + \" \" + l + \" \" + t);\n";
    echo "el.style.left=l.toString() + \"%\";\n";
    echo "el2.style.left=l.toString() + \"%\";\n";
    echo "el.style.top=t.toString()+\"px\";\n";
