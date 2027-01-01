@@ -8693,10 +8693,13 @@ public:
     void Collect(CollectVisitor &vis)
   {
     c.Collect(vis);
+    vis.register_obj(this);
   }
-  void HeavyPrepare() { }
+  void HeavyPrepare() {
+    if (numfaces != c.NumFaces()) { Reset(); NumFaces(); }
+  }
 
-  void Prepare() { c.Prepare(); /*MemoizeAll();*/ }
+  void Prepare() { c.Prepare(); HeavyPrepare(); /*MemoizeAll();*/ }
   void operator=(const MemoizeFaces &c)
   {
     pthread_mutex_lock(&mutex);
