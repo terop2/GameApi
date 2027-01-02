@@ -3722,7 +3722,7 @@ static unsigned char cursor_0_mask[16] = {
 #endif
     }
   array = gui.array_y(items /*&items[0], items.size()*/, 5,true); // this needs heavy
-  scroll_area = gui.scroll_area(array, gui.size_x(array), screen_y-30, screen_y);
+  scroll_area = gui.scroll_area(array, gui.size_x(array), screen_y-30, screen_y,80.0);
   g_scroll_area = scroll_area;
   
   // scroll_area2 = gui.bounding_box(scroll_area);
@@ -3779,7 +3779,7 @@ static unsigned char cursor_0_mask[16] = {
      }
     case 6:
      {
-  canvas_area = gui.scroll_area(canvas, screen2_x, screen2_y, screen_y);
+       canvas_area = gui.scroll_area(canvas, screen2_x, screen2_y, screen_y,320);
   //W scrollbar_y = gui.scrollbar_y(20, screen2_y-20, sy);
   scrollbar_x = gui.scrollbar_x(screen2_x-20, 20, sx); 
 

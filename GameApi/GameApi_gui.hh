@@ -139,13 +139,23 @@ public:
     for(int i=i2;i<s;i++)
       {
 	GuiWidget *w = sorted[i];
+	Point2d p = w->get_pos();
+	Vector2d s = w->get_size();
+	if (p.y+s.dy<0.0f)
+	  {
+	    continue;
+	  }
+	if (p.y>float(ev.mainloop_api.get_screen_height()))
+	  {
+	    break;
+	  }
 	bool b = false;
 	if (firsttime>0) { 
 	  w->update(mouse_pos, button,ch, type, mouse_wheel_y);
 	  b=true;
 	}
-	Point2d p = w->get_pos();
-	Vector2d s = w->get_size();
+	
+
 	/*
 	if ((mouse_pos.x >= p.x-80 && mouse_pos.x < p.x+s.dx+80 &&
 	     mouse_pos.y >= p.y-80 && mouse_pos.y < p.y+s.dy+80)
@@ -314,6 +324,10 @@ public:
   GuiWidget *find_widget(int i) const { return vec[i]; }
   GuiWidget *find_widget(std::string id) const
   {
+    return id_to_widget[id];
+    /*
+    if (id_to_widget.find(id)) {
+    }
     int s = vec.size();
     for(int i=0;i<s;i++)
       {
@@ -322,6 +336,7 @@ public:
 	if (id==w_id) return w;
       }
     return 0;
+    */
   }
   int push_back(GuiWidget *widget, int x, int y)
   {
@@ -330,6 +345,7 @@ public:
     pos_y.push_back(y);
     Vector2d v = { float(x),float(y) };
     widget->set_pos(get_pos() + v);
+    id_to_widget[widget->get_id()] = widget;
     return vec.size()-1;
   }
   void del(int id)
@@ -339,4 +355,5 @@ public:
 private:
   std::vector<int> pos_x;
   std::vector<int> pos_y;
+  mutable std::map<std::string,GuiWidget*> id_to_widget;
 };

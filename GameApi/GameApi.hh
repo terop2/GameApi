@@ -2349,8 +2349,8 @@ public:
   IMPORT W popup_menu(int x, int y, std::vector<std::string> labels, FtA atlas, BM atlas_bm, std::vector<W> &areas);
   IMPORT W scrollbar_y(int sx, int sy, int area_y);
   IMPORT W scrollbar_x(int sx, int sy, int area_x);
-  IMPORT W scroll_area(W orig, int sx, int sy, int screen_y);
-  IMPORT W scroll_area2(W orig, int sx, int sy, int screen_y);
+  IMPORT W scroll_area(W orig, int sx, int sy, int screen_y, float mouse_wheel_speed=80.0);
+  IMPORT W scroll_area2(W orig, int sx, int sy, int screen_y, float mouse_wheel_speed=80.0);
   IMPORT W waveform(std::function<float (float)> f, float start_range, float end_range, float min_value, float max_value, int sx, int sy, unsigned int true_color, unsigned int false_color);
   IMPORT W canvas(int sx, int sy);
   IMPORT W find_canvas_item(W canvas, std::string id);

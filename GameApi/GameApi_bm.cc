@@ -216,7 +216,7 @@ public:
       sx*=2.5;
       sy*=2.5;
     }
-  std::cout << "g_deploy read" << g_deploy << std::endl;
+  //std::cout << "g_deploy read" << g_deploy << std::endl;
   if (g_deploy)
     {
       sx*=1.00;

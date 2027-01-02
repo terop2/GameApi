@@ -6492,7 +6492,7 @@ extern const char *g_videodriver;
 class ScrollAreaWidget : public GuiWidgetForward
 {
 public:
-  ScrollAreaWidget(GameApi::EveryApi &ev, GameApi::SH sh, GuiWidget *orig, int sx, int sy, int screen_y,bool disable_wheel) : GuiWidgetForward(ev, { orig }), sh(sh), orig(orig), sx(sx), sy(sy), screen_y(screen_y), disable_wheel(disable_wheel) { firsttime = true; Vector2d v = { float(sx),float(sy)}; size = v; top=0.0; left=0.0; 
+  ScrollAreaWidget(GameApi::EveryApi &ev, GameApi::SH sh, GuiWidget *orig, int sx, int sy, int screen_y,bool disable_wheel, float mouse_wheel_speed=80.0) : GuiWidgetForward(ev, { orig }), sh(sh), orig(orig), sx(sx), sy(sy), screen_y(screen_y), disable_wheel(disable_wheel),mouse_wheel_speed(mouse_wheel_speed) { firsttime = true; Vector2d v = { float(sx),float(sy)}; size = v; top=0.0; left=0.0; 
     mouse_wheel_move=0.0;
 }
   void set_pos(Point2d pos)
@@ -6535,7 +6535,7 @@ public:
 	mouse.y>pos.y && mouse.y<pos.y+size.dy)
       { // mouse wheel
 	//std::cout << "Mouse wheel" << mouse_wheel_y << std::endl;
-	mouse_wheel_move+=mouse_wheel_y*80.0;
+	mouse_wheel_move+=mouse_wheel_y*mouse_wheel_speed;
 	Point2d pos = get_pos();
 	Vector2d sz = vec[0]->get_size();
 	Point2d pos2 = { pos.x-left*(sz.dx-size.dx), pos.y-top*(sz.dy-size.dy)+mouse_wheel_move };
@@ -6595,6 +6595,7 @@ private:
   float mouse_wheel_move;
   int screen_y;
   bool disable_wheel;
+  float mouse_wheel_speed;
 };
 class OrElemGuiWidget : public GuiWidget
 {
@@ -6770,15 +6771,15 @@ EXPORT GameApi::W GameApi::GuiApi::scrollbar_x(int sx, int sy, int area_x)
 {
   return add_widget(e, new ScrollBarX(ev,sh, sx,sy,area_x));
 }
-EXPORT GameApi::W GameApi::GuiApi::scroll_area(W orig, int sx, int sy, int screen_y)
+EXPORT GameApi::W GameApi::GuiApi::scroll_area(W orig, int sx, int sy, int screen_y, float mouse_wheel_speed)
 {
   GuiWidget *orig_1 = find_widget(e, orig);
-  return add_widget(e, new ScrollAreaWidget(ev, sh, orig_1, sx,sy, screen_y,false));
+  return add_widget(e, new ScrollAreaWidget(ev, sh, orig_1, sx,sy, screen_y,false, mouse_wheel_speed));
 }
-EXPORT GameApi::W GameApi::GuiApi::scroll_area2(W orig, int sx, int sy, int screen_y)
+EXPORT GameApi::W GameApi::GuiApi::scroll_area2(W orig, int sx, int sy, int screen_y,float mouse_wheel_speed)
 {
   GuiWidget *orig_1 = find_widget(e, orig);
-  return add_widget(e, new ScrollAreaWidget(ev, sh, orig_1, sx,sy, screen_y,true));
+  return add_widget(e, new ScrollAreaWidget(ev, sh, orig_1, sx,sy, screen_y,true, mouse_wheel_speed));
 }
 #if 0
 EXPORT GameApi::W GameApi::GuiApi::canvas_scroll_area(int sx, int sy, int screen_x, int screen_y)

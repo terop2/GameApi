@@ -254,3 +254,52 @@ int main()
   diff_test_case1();
   diff_test_case2();
 }
+
+//
+// Delta x = c
+//
+float calc_derivative(float f_x, float f_x_1, float delta_x)
+{
+  return (f_x_1-f_x)/delta_x;
+}
+
+// f'(x) = lim_{x->0} { \frac{f(x+1)-f(x)}{dx} }
+
+// dx*f'(x) = f(x+1)-f(x)
+
+// f(x+1) = dx*f'(x) + f(x)
+
+float calc_f_x_1(float f_x, float df_dx, float delta_x)
+{
+  return f_x + delta_x*df_dx;
+}
+
+// f'(x) = lim_{x->0} { \frac{f(x+1)-f(x)}{dx} }
+
+// dx*f'(x) = f(x+1)-f(x)
+
+// f(x) = f(x+1)-dx*f'(x)
+
+float calc_f_x(float f_x_1, float df_dx, float delta_x)
+{
+  return f_x_1-delta_x*df_dx;
+}
+
+int index_seq(int i)
+{
+  return i;
+}
+float x_seq(int i, float start_x, float delta_x)
+{
+  return start_x + float(i)*delta_x;
+}
+float f_seq(int i, float (*fptr)(float x), float start_x, float delta_x)
+{
+  return fptr(x_seq(i,start_x,delta_x));
+}
+float delta_x(float dx) { return dx; }
+
+std::pair<float,float> seq2(int i, float (*fptr)(int i), float (*xptr)(int i))
+{
+  return std::make_pair(xptr(i),fptr(i));
+}
